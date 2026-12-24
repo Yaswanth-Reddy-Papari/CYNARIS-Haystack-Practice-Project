@@ -11,14 +11,18 @@ Launch locally (not publicly exposed):
 from __future__ import annotations
 
 import json
+import math
 import sys
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any, Dict, List, Literal, Optional
 
+import joblib
+import numpy as np
 import pandas as pd
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 PROJECT_ROOT = Path(__file__).resolve().parent
@@ -112,6 +116,79 @@ app = FastAPI(
     version="1.0.0",
     lifespan=lifespan,
 )
+
+# Narrowly scoped CORS for local frontend development only.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["Content-Type", "Accept"],
+)
+
+# Strict allowlist of readable documentation files (prevents arbitrary path access).
+DOCS_ALLOWLIST: Dict[str, Dict[str, str]] = {
+    # Getting Started
+    "readme": {"title": "Project Overview (README)", "group": "Getting Started", "rel_path": "README.md", "description": "Architecture, quick-start commands, metrics summary, and repo map."},
+    "user_guide": {"title": "User Guide", "group": "Getting Started", "rel_path": "docs/user_guide.md", "description": "Step-by-step Windows launch and usage instructions."},
+    "frontend_setup": {"title": "Frontend Setup", "group": "Getting Started", "rel_path": "docs/frontend_setup.md", "description": "Next.js launcher scripts, ports, and environment variables."},
+    # Internship Reports
+    "week1_report": {"title": "Week 1 Report", "group": "Internship Reports", "rel_path": "docs/week1_report.md", "description": "Foundation setup, environment verification, and initial BM25 app."},
+    "week2_report": {"title": "Week 2 Report", "group": "Internship Reports", "rel_path": "docs/week2_report.md", "description": "Dataset curation, EDA, feature engineering, scaling, and pipeline."},
+    "week3_report": {"title": "Week 3 Report", "group": "Internship Reports", "rel_path": "docs/week3_report.md", "description": "Linear, Logistic, Decision Tree, and Random Forest modeling."},
+    "week4_report": {"title": "Week 4 Report", "group": "Internship Reports", "rel_path": "docs/week4_report.md", "description": "Cross-validation, tuning, reranking, packaging, and deployment."},
+    "final_project_report": {"title": "Final Project Report", "group": "Internship Reports", "rel_path": "docs/final_project_report.md", "description": "Consolidated end-to-end engineering summary and verified results."},
+    # Machine Learning & Evaluation
+    "model_card": {"title": "Model Card", "group": "Machine Learning & Evaluation", "rel_path": "models/model_card.md", "description": "Model details, feature contract, metrics, and limitations."},
+    "model_performance": {"title": "Model Performance Report", "group": "Machine Learning & Evaluation", "rel_path": "docs/model_performance.md", "description": "Grouped CV, learning curve, tuning deltas, and confusion matrices."},
+    "ranking_evaluation": {"title": "Ranking Evaluation Report", "group": "Machine Learning & Evaluation", "rel_path": "docs/ranking_evaluation.md", "description": "Honest BM25 vs. baseline vs. tuned ML ranking comparison."},
+    "enhancement_plan": {"title": "Enhancement Plan", "group": "Machine Learning & Evaluation", "rel_path": "docs/enhancement_plan.md", "description": "Two-stage reranking architecture and evaluation design."},
+    # Technical Documentation
+    "api_documentation": {"title": "API Documentation", "group": "Technical Documentation", "rel_path": "docs/api_documentation.md", "description": "FastAPI endpoints, schemas, validation, and Swagger UI guide."},
+    "frontend_architecture": {"title": "Frontend Architecture", "group": "Technical Documentation", "rel_path": "docs/frontend_architecture.md", "description": "Next.js App Router structure, proxy setup, and route map."},
+    "ui_design_system": {"title": "UI Design System", "group": "Technical Documentation", "rel_path": "docs/ui_design_system.md", "description": "Exact five-theme color palettes, tokens, and typography rules."},
+    "ui_upgrade_report": {"title": "UI Upgrade Report", "group": "Technical Documentation", "rel_path": "docs/ui_upgrade_report.md", "description": "Initial Next.js frontend upgrade summary and dependencies."},
+    "ui_refinement_report": {"title": "UI Refinement Report", "group": "Technical Documentation", "rel_path": "docs/ui_refinement_report.md", "description": "Minimal redesign, five new themes, and visual polish summary."},
+    "ui_testing_report": {"title": "UI Testing Report", "group": "Technical Documentation", "rel_path": "docs/ui_testing_report.md", "description": "Build, proxy integration, backend tests, and visual check status."},
+    "frontend_component_attributions": {"title": "Component Attributions", "group": "Technical Documentation", "rel_path": "docs/frontend_component_attributions.md", "description": "Aceternity UI integrations and custom Haystack components."},
+    # Submission & Viva
+    "final_submission_checklist": {"title": "Final Submission Checklist", "group": "Submission & Viva", "rel_path": "docs/final_submission_checklist.md", "description": "Pre-publish verification, screenshots, and portal checklist."},
+    "deliverables_checklist": {"title": "Deliverables Checklist", "group": "Submission & Viva", "rel_path": "docs/deliverables_checklist.md", "description": "Complete Week 1–4 internship deliverable status tracker."},
+    "viva_preparation": {"title": "Viva Preparation Guide", "group": "Submission & Viva", "rel_path": "docs/viva_preparation.md", "description": "28 project-grounded viva questions with technical answers."},
+    "demo_script": {"title": "5-Minute Demo Script", "group": "Submission & Viva", "rel_path": "docs/demo_script.md", "description": "Structured live presentation walkthrough across UI and API."},
+}
+
+
+def _sanitize_json(value: Any) -> Any:
+    """Recursively convert NaN/Infinity and NumPy scalars into strict RFC-8259 JSON values."""
+    if isinstance(value, dict):
+        return {str(k): _sanitize_json(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_sanitize_json(v) for v in value]
+    if isinstance(value, (np.integer,)):
+        return int(value)
+    if isinstance(value, (np.floating, float)):
+        fval = float(value)
+        return None if (math.isnan(fval) or math.isinf(fval)) else fval
+    if isinstance(value, (np.bool_,)):
+        return bool(value)
+    return value
+
+
+def _read_csv_records(path: Path) -> List[Dict[str, Any]]:
+    if not path.exists():
+        return []
+    df = pd.read_csv(path)
+    return _sanitize_json(df.to_dict(orient="records"))
+
+
+def _read_json_safe(path: Path) -> Dict[str, Any]:
+    if not path.exists():
+        return {}
+    return _sanitize_json(json.loads(path.read_text(encoding="utf-8")))
 
 
 # ------------------------------------------------------------------
@@ -370,3 +447,366 @@ def answer(payload: AnswerRequest) -> AnswerResponse:
         else "Extractive sentence matching using BM25 retrieval (default mode)."
     )
     return AnswerResponse(**qa_out, score_note=qa_note)
+
+
+# ------------------------------------------------------------------
+# Read-only frontend support endpoints (safe, zero filesystem exposure)
+# ------------------------------------------------------------------
+@app.get("/dataset/stats")
+def dataset_stats() -> Dict[str, Any]:
+    """Return real corpus, category, feature, and relevance-pair summary statistics."""
+    state = _initialize_state()
+    df: pd.DataFrame = state["docs_df"]
+    num_cols = ["word_count", "char_count", "avg_word_length", "unique_word_ratio", "keyword_count"]
+
+    cat_counts = (
+        df["category"]
+        .value_counts()
+        .sort_index()
+        .to_dict()
+    )
+    numeric_summary: Dict[str, Dict[str, float]] = {}
+    for col in num_cols:
+        s = df[col].astype(float)
+        numeric_summary[col] = {
+            "min": round(float(s.min()), 4),
+            "median": round(float(s.median()), 4),
+            "mean": round(float(s.mean()), 4),
+            "std": round(float(s.std()), 4),
+            "max": round(float(s.max()), 4),
+        }
+
+    pairs_path = DATA_DIR / "relevance_pairs.csv"
+    splits_path = DATA_DIR / "query_splits.csv"
+    pairs_info: Dict[str, Any] = {}
+    if pairs_path.exists():
+        pdf = pd.read_csv(pairs_path)
+        pairs_info = {
+            "total_pairs": int(len(pdf)),
+            "unique_queries": int(pdf["query_id"].nunique()),
+            "relevant_pairs": int((pdf["relevance_label"] == 1).sum()),
+            "irrelevant_pairs": int((pdf["relevance_label"] == 0).sum()),
+        }
+    if splits_path.exists():
+        sdf = pd.read_csv(splits_path)
+        pairs_info["train_queries"] = int((sdf["split"] == "train").sum())
+        pairs_info["test_queries"] = int((sdf["split"] == "test").sum())
+
+    return {
+        "provenance": "CYNARIS Synthetic Educational KB v1.0",
+        "is_synthetic": True,
+        "total_documents": int(len(df)),
+        "indexed_chunks": int(state["doc_store"].count_documents()),
+        "total_categories": int(df["category"].nunique()),
+        "null_values_cleaned": int(df.isna().sum().sum()),
+        "category_counts": [{"category": str(k), "count": int(v)} for k, v in cat_counts.items()],
+        "numeric_summary": numeric_summary,
+        "relevance_dataset": pairs_info,
+    }
+
+
+@app.get("/documents")
+def list_documents(
+    q: Optional[str] = Query(default=None, max_length=200),
+    category: Optional[str] = Query(default=None, max_length=120),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=18, ge=1, le=200),
+) -> Dict[str, Any]:
+    """Searchable, filterable, paginated list of cleaned knowledge-base documents."""
+    state = _initialize_state()
+    df: pd.DataFrame = state["docs_df"].copy()
+
+    if category and category != "All categories":
+        df = df[df["category"] == category]
+    if q and q.strip():
+        needle = q.strip().lower()
+        mask = (
+            df["title"].astype(str).str.lower().str.contains(needle, regex=False)
+            | df["content"].astype(str).str.lower().str.contains(needle, regex=False)
+            | df["keywords"].astype(str).str.lower().str.contains(needle, regex=False)
+            | df["document_id"].astype(str).str.lower().str.contains(needle, regex=False)
+        )
+        df = df[mask]
+
+    total = int(len(df))
+    start = (page - 1) * page_size
+    end = start + page_size
+    page_df = df.iloc[start:end]
+
+    items = []
+    for row in page_df.to_dict(orient="records"):
+        items.append(
+            _sanitize_json(
+                {
+                    "document_id": row["document_id"],
+                    "title": row["title"],
+                    "content": row["content"],
+                    "category": row["category"],
+                    "source": row["source"],
+                    "keywords": row["keywords"],
+                    "word_count": row.get("word_count"),
+                    "char_count": row.get("char_count"),
+                    "avg_word_length": row.get("avg_word_length"),
+                    "unique_word_ratio": row.get("unique_word_ratio"),
+                    "keyword_count": row.get("keyword_count"),
+                }
+            )
+        )
+
+    return {
+        "total": total,
+        "page": page,
+        "page_size": page_size,
+        "total_pages": max(math.ceil(total / page_size), 1),
+        "categories": sorted(state["docs_df"]["category"].unique().tolist()),
+        "items": items,
+    }
+
+
+@app.get("/documents/{document_id}")
+def get_document(document_id: str) -> Dict[str, Any]:
+    """Return full details and keyword-related documents for one document_id."""
+    state = _initialize_state()
+    df: pd.DataFrame = state["docs_df"]
+    match = df[df["document_id"] == document_id]
+    if match.empty:
+        raise HTTPException(status_code=404, detail="Document not found.")
+
+    row = _sanitize_json(match.iloc[0].to_dict())
+    kw_set = {
+        k.strip().lower()
+        for k in str(row.get("keywords", "")).split(";")
+        if k.strip() and k.strip().lower() != "not specified"
+    }
+
+    related = []
+    for other in df.to_dict(orient="records"):
+        oid = str(other["document_id"])
+        if oid == document_id:
+            continue
+        okw = {
+            k.strip().lower()
+            for k in str(other.get("keywords", "")).split(";")
+            if k.strip() and k.strip().lower() != "not specified"
+        }
+        shared = sorted(kw_set & okw)
+        if shared or other["category"] == row["category"]:
+            related.append(
+                {
+                    "document_id": oid,
+                    "title": other["title"],
+                    "category": other["category"],
+                    "shared_keywords": shared,
+                    "score": len(shared) * 2 + (1 if other["category"] == row["category"] else 0),
+                }
+            )
+    related.sort(key=lambda r: (-r["score"], r["document_id"]))
+
+    return {"document": row, "related": related[:6]}
+
+
+@app.get("/analytics")
+def get_analytics() -> Dict[str, Any]:
+    """Return actual saved ML evaluation, CV, tuning, feature importance, and ranking metrics."""
+    eval_details = _read_json_safe(MODELS_DIR / "evaluation_details.json")
+    ranking_eval = _read_json_safe(MODELS_DIR / "ranking_evaluation.json")
+    tuning_summary = _read_json_safe(MODELS_DIR / "tuning_summary.json")
+    prod_meta = _read_json_safe(PRODUCTION_META_PATH)
+
+    # Extract actual feature importances & LR coefficients straight from fitted models.
+    feature_importances: Dict[str, List[Dict[str, Any]]] = {}
+    dt_path = MODELS_DIR / "decision_tree.pkl"
+    rf_path = MODELS_DIR / "random_forest.pkl"
+    lr_base_path = MODELS_DIR / "best_model.pkl"
+    lr_tuned_path = MODELS_DIR / "tuned_model.pkl"
+
+    if dt_path.exists():
+        dt_m = joblib.load(dt_path).named_steps["model"]
+        feature_importances["decision_tree"] = [
+            {"feature": f, "importance": round(float(v), 6)}
+            for f, v in zip(MODEL_FEATURES, dt_m.feature_importances_)
+        ]
+    if rf_path.exists():
+        rf_m = joblib.load(rf_path).named_steps["model"]
+        feature_importances["random_forest"] = [
+            {"feature": f, "importance": round(float(v), 6)}
+            for f, v in zip(MODEL_FEATURES, rf_m.feature_importances_)
+        ]
+    lr_coefficients: List[Dict[str, Any]] = []
+    if lr_base_path.exists() and lr_tuned_path.exists():
+        b_coef = joblib.load(lr_base_path).named_steps["model"].coef_[0]
+        t_coef = joblib.load(lr_tuned_path).named_steps["model"].coef_[0]
+        lr_coefficients = [
+            {
+                "feature": f,
+                "baseline_coef": round(float(b), 6),
+                "tuned_l1_coef": round(float(t), 6),
+            }
+            for f, b, t in zip(MODEL_FEATURES, b_coef, t_coef)
+        ]
+
+    rules_path = MODELS_DIR / "decision_tree_rules.txt"
+    rules_text = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
+
+    return _sanitize_json(
+        {
+            "results": _read_csv_records(MODELS_DIR / "results.csv"),
+            "baseline_vs_tuned": _read_csv_records(MODELS_DIR / "baseline_vs_tuned.csv"),
+            "cross_validation": _read_csv_records(MODELS_DIR / "cross_validation_results.csv"),
+            "learning_curve": _read_csv_records(MODELS_DIR / "learning_curve_results.csv"),
+            "hyperparameter_search": _read_csv_records(MODELS_DIR / "hyperparameter_search_results.csv"),
+            "ranking_results": _read_csv_records(MODELS_DIR / "ranking_results.csv"),
+            "ranking_per_query": _read_csv_records(MODELS_DIR / "ranking_per_query.csv"),
+            "ranking_evaluation": ranking_eval,
+            "evaluation_details": eval_details,
+            "tuning_summary": tuning_summary,
+            "production_metadata": prod_meta,
+            "feature_importances": feature_importances,
+            "lr_coefficients": lr_coefficients,
+            "decision_tree_rules": rules_text,
+        }
+    )
+
+
+@app.get("/knowledge-graph")
+def knowledge_graph(max_edges: int = Query(default=280, ge=20, le=800)) -> Dict[str, Any]:
+    """Return deterministic 3D category/keyword-based knowledge graph (NOT semantic embeddings)."""
+    state = _initialize_state()
+    df: pd.DataFrame = state["docs_df"]
+    categories = sorted(df["category"].unique().tolist())
+    n_cats = len(categories)
+
+    # Place 12 categories evenly on a double-ring 3D sphere for clear visual clustering.
+    cluster_centers: Dict[str, List[float]] = {}
+    for idx, cat in enumerate(categories):
+        angle = (2.0 * math.pi * idx) / n_cats
+        ring_radius = 9.5
+        elev = math.sin(idx * 1.15) * 3.8
+        cluster_centers[cat] = [
+            round(math.cos(angle) * ring_radius, 3),
+            round(elev, 3),
+            round(math.sin(angle) * ring_radius, 3),
+        ]
+
+    cat_offsets: Dict[str, int] = {c: 0 for c in categories}
+    nodes: List[Dict[str, Any]] = []
+    kw_maps: Dict[str, set] = {}
+
+    for row in df.to_dict(orient="records"):
+        doc_id = str(row["document_id"])
+        cat = str(row["category"])
+        i = cat_offsets[cat]
+        cat_offsets[cat] += 1
+        cx, cy, cz = cluster_centers[cat]
+
+        # Deterministic Fibonacci-like mini-shell inside each category cluster.
+        theta = i * 2.399963229728653  # golden angle
+        phi = math.acos(max(-1.0, min(1.0, 1.0 - 2.0 * ((i + 0.5) / 15.0))))
+        local_r = 1.65 + ((int(row.get("word_count", 55)) - 42) / 55.0) * 1.15
+
+        x = cx + local_r * math.sin(phi) * math.cos(theta)
+        y = cy + local_r * math.cos(phi)
+        z = cz + local_r * math.sin(phi) * math.sin(theta)
+
+        kws = [
+            k.strip().lower()
+            for k in str(row.get("keywords", "")).split(";")
+            if k.strip() and k.strip().lower() != "not specified"
+        ]
+        kw_maps[doc_id] = set(kws)
+
+        nodes.append(
+            {
+                "id": doc_id,
+                "title": str(row["title"]),
+                "category": cat,
+                "source": str(row["source"]),
+                "keywords": kws,
+                "word_count": int(row.get("word_count", 0)),
+                "excerpt": str(row["content"])[:220],
+                "position": [round(x, 3), round(y, 3), round(z, 3)],
+            }
+        )
+
+    # Real keyword-overlap edges (share >= 2 curated keywords).
+    edge_candidates: List[Dict[str, Any]] = []
+    doc_ids = [n["id"] for n in nodes]
+    cat_of = {n["id"]: n["category"] for n in nodes}
+
+    for i in range(len(doc_ids)):
+        id_a = doc_ids[i]
+        set_a = kw_maps[id_a]
+        if not set_a:
+            continue
+        for j in range(i + 1, len(doc_ids)):
+            id_b = doc_ids[j]
+            shared = set_a & kw_maps[id_b]
+            if len(shared) >= 2:
+                edge_candidates.append(
+                    {
+                        "source": id_a,
+                        "target": id_b,
+                        "weight": len(shared),
+                        "shared_keywords": sorted(shared),
+                        "relationship_type": (
+                            "cross_category_keyword_overlap"
+                            if cat_of[id_a] != cat_of[id_b]
+                            else "keyword_overlap"
+                        ),
+                    }
+                )
+
+    edge_candidates.sort(key=lambda e: (-e["weight"], e["source"], e["target"]))
+    edges = edge_candidates[:max_edges]
+
+    return {
+        "layout_method": "category_cluster_deterministic_3d",
+        "layout_disclaimer": (
+            "Spatial positions reflect curated category clusters and deterministic offsets, "
+            "NOT semantic neural embeddings. Edges connect documents sharing >= 2 curated keywords."
+        ),
+        "categories": [
+            {"name": cat, "center": cluster_centers[cat], "count": cat_offsets[cat]}
+            for cat in categories
+        ],
+        "node_count": len(nodes),
+        "edge_count": len(edges),
+        "nodes": nodes,
+        "edges": edges,
+    }
+
+
+@app.get("/docs-list")
+def list_project_docs() -> Dict[str, Any]:
+    """Return the allowlisted project markdown documents."""
+    items = []
+    for slug, info in DOCS_ALLOWLIST.items():
+        path = PROJECT_ROOT / info["rel_path"]
+        if path.exists():
+            items.append(
+                {
+                    "slug": slug,
+                    "title": info["title"],
+                    "group": info["group"],
+                    "description": info.get("description", ""),
+                    "size_bytes": path.stat().st_size,
+                }
+            )
+    return {"items": items}
+
+
+@app.get("/docs-content/{doc_slug}")
+def read_project_doc(doc_slug: str) -> Dict[str, Any]:
+    """Safely return Markdown content for an allowlisted project document."""
+    info = DOCS_ALLOWLIST.get(doc_slug)
+    if not info:
+        raise HTTPException(status_code=404, detail="Document not found in allowlist.")
+    path = PROJECT_ROOT / info["rel_path"]
+    if not path.exists():
+        raise HTTPException(status_code=404, detail="Document file is unavailable.")
+    return {
+        "slug": doc_slug,
+        "title": info["title"],
+        "group": info["group"],
+        "content": path.read_text(encoding="utf-8"),
+    }

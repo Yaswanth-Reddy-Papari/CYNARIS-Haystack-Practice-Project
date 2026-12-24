@@ -11,7 +11,7 @@ Keyword search engines like BM25 return fast results with unbounded lexical scor
 Haystack (`haystack-ai==3.3.0`) provides clean, composable abstractions (`Document`, `Pipeline`, `InMemoryDocumentStore`, `InMemoryBM25Retriever`) that run locally with zero paid API keys and allow swapping or extending retrieval components cleanly without rewriting application code.
 
 ### 3. Did you clone the upstream `deepset-ai/haystack` repository?
-No — the project uses the official `haystack-ai==3.3.0` PyPI package installed in `venv\`. That distinction is explicitly documented in `README.md`, `docs/week1_report.md`, and the checklists.
+Yes — it is cloned separately as a read-only reference at `C:\Users\mr027\OneDrive\Documents\CYNARIS\Haystack_Official_Reference` (verified commit `604d296`, `origin` `https://github.com/deepset-ai/haystack.git`). However, upstream repository examples were **not** executed; the working project runs the official `haystack-ai==3.3.0` PyPI package installed in `venv\`.
 
 ### 4. How does the BM25 algorithm work?
 Okapi BM25 scores documents against a query using three signals: **term frequency (TF)** with diminishing returns (parameter `k1`), **inverse document frequency (IDF)** to boost rare distinctive terms, and **document length normalization** (parameter `b`) so long documents do not automatically dominate short focused passages.

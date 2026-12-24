@@ -2,13 +2,26 @@
 
 **CYNARIS AI/ML Internship Practice Project**
 
-> **Current Status:** Phases 1–6 (Weeks 1–4) complete and verified — isolated environment & Git repository, synthetic technical KB (`180` docs) & relevance pairs (`360`), preprocessing pipeline, EDA/feature/scaling notebooks, ML model training & comparison, 5-fold `StratifiedGroupKFold` CV, `RandomizedSearchCV` tuning, honest ranking evaluation, extractive QA, upgraded 5-tab Streamlit UI (`app.py`), packaged production pipeline (`models/production_pipeline.pkl`), and separate FastAPI REST API (`api.py`).
+> **Current Status:** Complete and verified — Phases 1–7 (Weeks 1–4) plus the approved **Next.js 16 + Aceternity UI + Three.js** frontend (`frontend/`) integrated live with the FastAPI REST API (`api.py`). Synthetic technical KB (`180` docs, `12` categories, `360` judged pairs), preprocessing pipeline, 5 executed notebooks, ML training/CV/tuning/ranking artifacts, extractive QA, packaged production model (`models/production_pipeline.pkl`), and preserved Streamlit fallback (`app.py`).
 
 ---
 
-## Problem Statement & Project Overview
+## Problem Statement & Features
 
-Keyword search engines like BM25 rank documents quickly but produce unbounded lexical scores and lack a modular pipeline for supervised relevance scoring and grounded question answering. This project builds an **end-to-end, local, CPU-only** document search, ML relevance reranking, and extractive question-answering system using **Haystack AI (`3.3.0`)**, **Scikit-learn (`1.7.2`)**, **Streamlit (`1.65.0`)**, and **FastAPI (`0.162.5`)** — with **no paid APIs, no external API keys, and no large pretrained model downloads**.
+Keyword search engines like BM25 rank documents quickly but produce unbounded lexical scores and lack a modular pipeline for supervised relevance scoring and grounded question answering. This project delivers a **local, CPU-only** end-to-end platform with **zero paid APIs, no external API keys, and no large pretrained model downloads**:
+
+- **Intelligent Document Search (`bm25_only` default):** Fast Okapi BM25 retrieval via Haystack `3.3.0`, with optional ML relevance reranking (`bm25_baseline_ml`, `bm25_tuned_ml`).
+- **Extractive Question Answering:** Source-grounded sentence selection with suffix normalization, IDF/technical-term weighting, title relevance, and explicit abstention on unsupported questions (not generative LLM QA).
+- **ML Relevance Scoring Pipeline:** Trained & compared Linear Regression (baseline), Logistic Regression, Decision Tree, Random Forest, and tuned L1 Logistic Regression using query-grouped splits and 5-fold `StratifiedGroupKFold`.
+- **Interactive Web Platform (`frontend/`):** 9 routes, restored **Aceternity UI** animations, glossy **Liquid Glass** surfaces, magnifying **Floating Dock**, scroll-driven **Hero Parallax** showcase, **Raindrop Shader**, optional **Cinematic Intro**, orbital **3D Knowledge Core**, **3D Knowledge Galaxy** (with 2D fallback), bright theme-independent **Recharts** analytics, interactive **System Flow**, searchable **23-document Documentation Library**, and **5 exact selectable themes**.
+- **Dual Serving Layer:** Typed **FastAPI** REST API (`api.py` + Swagger UI `/docs`) and preserved **Streamlit** 5-tab fallback (`app.py`).
+
+---
+
+## Technology Stack
+
+- **Backend / ML:** Python `3.10.11` (`venv\`), `haystack-ai==3.3.0`, `scikit-learn==1.7.2`, `pandas`, `numpy`, `matplotlib`, `seaborn`, `joblib`, `fastapi`, `uvicorn`, `streamlit`
+- **Frontend (`frontend/`):** Next.js `16.5.3` (App Router, Turbopack), React `19.3.1`, TypeScript `^5` (strict), Tailwind CSS `4.3.3` + `@tailwindcss/postcss`, Motion (`motion/react`), Aceternity UI components, Lucide React, Tabler Icons, Recharts `3.11.3`, Three.js `0.188.0` + React Three Fiber + Drei, `react-markdown` + `remark-gfm`
 
 ---
 
@@ -25,34 +38,35 @@ flowchart TB
     M["models/production_pipeline.pkl<br/>(L1 Logistic Regression)"] --> F
     F --> G["Ranked Documents"]
     G --> H["src/question_answering.py<br/>(extractive sentence selection)"]
-    G --> I["app.py (Streamlit 5-Tab UI)"]
+    G --> I["api.py (FastAPI REST API)"]
     H --> I
-    G --> J["api.py (FastAPI REST API)"]
-    H --> J
+    I --> J["frontend/ (Next.js 16 + 3D + Aceternity UI)"]
+    G --> K["app.py (Streamlit 5-Tab Fallback)"]
+    H --> K
 ```
 
-### Why Separate Entry Points (`app.py` vs. `api.py`)?
-- **`app.py`** hosts the interactive Streamlit dashboard for end users and internship demos.
-- **`api.py`** hosts the typed FastAPI REST service independently so API consumers and automated clients avoid loading Streamlit's widget runtime. Both share the exact same backend modules (`src/`, `preprocessing/`).
+### Why Separate Entry Points (`api.py`, `frontend/`, `app.py`)?
+- **`api.py`** hosts the typed FastAPI REST service independently so clients avoid loading Streamlit's runtime.
+- **`frontend/`** connects to `api.py` via Next.js same-origin proxy (`/api-proxy/*`) with zero exposed filesystem paths.
+- **`app.py`** remains intact as the original Streamlit internship demo fallback.
 
 ---
 
-## Dataset Description & Provenance
+## Dataset Provenance & Feature Engineering
 
-- **Provenance:** Originally authored **synthetic educational knowledge base** (`CYNARIS Synthetic Educational KB v1.0`), generated reproducibly by `src/build_datasets.py`. No external URLs, papers, or real-world citations are fabricated.
-- **Documents (`data/sample_dataset.csv` → `cleaned_dataset.csv`):** `180` unique documents across `12` balanced categories (`15` docs each). Optional missing values filled with non-null sentinels (`source="Unknown"`, `keywords="Not specified"`, `keyword_count=0`). `0` nulls when loaded normally.
-- **Relevance Pairs (`data/relevance_pairs.csv`):** `360` curated pairs across `36` queries (`144` relevant, `108` hard negatives, `108` easy negatives).
-- **Splits (`data/query_splits.csv`, `random_state=42`):** `27` train queries (`270` pairs) / `9` held-out test queries (`90` pairs), **`0` query overlap**.
+- **Provenance:** Originally authored **synthetic educational knowledge base** (`CYNARIS Synthetic Educational KB v1.0`) generated by `src/build_datasets.py`. No external citations are fabricated.
+- **Documents:** `180` unique documents across `12` balanced categories (`15` each), `0` nulls in `data/cleaned_dataset.csv`.
+- **Relevance Pairs:** `360` curated pairs across `36` queries (`144` relevant, `108` hard negatives, `108` easy negatives).
+- **Splits (`random_state=42`):** `27` train queries (`270` pairs) / `9` held-out queries (`90` pairs), **`0` query overlap**.
+- **9-feature contract (`MODEL_FEATURES`):** `bm25_score`, `query_doc_token_overlap`, `query_doc_jaccard`, `query_length`, `word_count`, `char_count`, `avg_word_length`, `unique_word_ratio`, `keyword_count` (IDs, raw text, `category`, `source`, `label_rationale`, and targets excluded).
 
 ---
 
-## Feature Engineering, Training, Evaluation & Tuning
+## Actual Model Performance
 
-- **Exact 9-feature contract (`MODEL_FEATURES`):** `bm25_score`, `query_doc_token_overlap`, `query_doc_jaccard`, `query_length`, `word_count`, `char_count`, `avg_word_length`, `unique_word_ratio`, `keyword_count`. IDs, raw text, `category`, `source`, `label_rationale`, and targets are excluded.
-- **Preprocessing inside sklearn `Pipeline`:** `SimpleImputer(strategy="median")` + `StandardScaler` fitted strictly on training folds (never double-scaled during inference).
-- **Regression baseline (educational adaptation, separate task):** Linear Regression held-out `MAE=0.3139`, `MSE=0.1398`, `RMSE=0.3738`, `R²=0.4177`.
+- **Regression baseline (separate task, continuous fit on binary label):** Linear Regression held-out `MAE=0.3139`, `MSE=0.1398`, `RMSE=0.3738`, `R²=0.4177`.
 
-### Classification Results (5-Fold `StratifiedGroupKFold` Train-Only + Held-Out 9 Queries)
+### Classification (5-Fold `StratifiedGroupKFold` Train-Only + 9 Held-Out Queries)
 
 | Model | CV F1 (mean ± std) | CV ROC-AUC (mean ± std) | Test Acc | Test Prec | Test Rec | Test F1 | Test ROC-AUC |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -61,12 +75,10 @@ flowchart TB
 | Random Forest (`n_estimators=200`) | `0.7180 ± 0.0634` | `0.8364 ± 0.0587` | `0.7778` | `0.7222` | `0.7222` | `0.7222` | `0.8452` |
 | **Logistic Regression *(tuned L1)*** | **`0.7531 ± 0.0695`** | **`0.8718 ± 0.0674`** | `0.7333` | `0.6200` | **`0.8611`** | `0.7209` | **`0.8807`** |
 
-- **Tuned hyperparameters (`RandomizedSearchCV`, `n_iter=20`):** `C=0.05`, `penalty='l1'`, `solver='saga'`, `class_weight={0: 1.0, 1: 2.0}`. L1 sparsity kept `bm25_score` (`+0.6252`) and `query_doc_jaccard` (`+0.7222`), zeroing the other 7 features.
-- **Packaged model:** `models/production_pipeline.pkl` (from `models/tuned_model.pkl`, exact parity `max diff = 0.0` across 90 held-out rows). Original `models/best_model.pkl` and `models/tuned_model.pkl` are preserved untouched.
+- **Best tuned hyperparameters:** `C=0.05`, `penalty='l1'`, `solver='saga'`, `class_weight={0: 1.0, 1: 2.0}`. Retained `bm25_score` (`+0.6252`) and `query_doc_jaccard` (`+0.7222`).
+- **Packaged model:** `models/production_pipeline.pkl` (exact parity `max diff = 0.0` across 90 held-out rows).
 
----
-
-## Ranking Evaluation Summary (9 Held-Out Queries, Identical Pools)
+### Ranking Evaluation (9 Held-Out Queries, Identical Pools)
 
 | Protocol | Mode | P@1 | P@3 | P@5 | R@3 | R@5 | MRR | nDCG@3 | nDCG@5 | Cov@5 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -77,37 +89,78 @@ flowchart TB
 | Full Corpus (Top-20 pool) | `bm25_baseline_ml` | 0.8889 | 0.6667 | 0.5111 | 0.5000 | 0.6389 | 0.9444 | 0.7325 | 0.6970 | 55.6% |
 | Full Corpus (Top-20 pool) | `bm25_tuned_ml` | 0.8889 | 0.6667 | 0.5333 | 0.5000 | 0.6667 | 0.9259 | 0.7256 | 0.7081 | 60.0% |
 
-- Full-corpus BM25 candidate recall@20 = **`86.1%` (`31/36`)**. Pure BM25 ranked highest on this small synthetic lexical corpus; between ML rerankers, tuned L1 LR outperformed baseline LR on `P@5`, `R@5`, and `nDCG@5` across both protocols. See [docs/ranking_evaluation.md](docs/ranking_evaluation.md).
+Full-corpus BM25 candidate recall@20 = **`86.1%` (`31/36`)**. Because pure BM25 ranked highest on this small lexical corpus, **`bm25_only`** is the default search mode while `models/production_pipeline.pkl` powers `POST /predict` and optional `bm25_tuned_ml`. See [docs/ranking_evaluation.md](docs/ranking_evaluation.md).
 
 ---
 
-## Streamlit App, Extractive QA & FastAPI Endpoints
+## Frontend Web Platform (`frontend/`)
 
-- **Streamlit (`app.py`):** 5 tabs (*Intelligent Search*, *Question Answering*, *Model Performance*, *Dataset Overview*, *About the Project*). Default retrieval mode: **`bm25_only`** (best evaluated ranking in Phase 6).
-- **Extractive QA (`src/question_answering.py`):** Sentence-level lexical selection with singular/plural/suffix normalization, in-pool IDF + technical-term weighting, title relevance, and abstention on unsupported questions (not generative LLM QA).
-- **FastAPI (`api.py`):** `GET /`, `GET /health`, `GET /model-info`, `POST /predict` (uses `models/production_pipeline.pkl`), `POST /search` (default `bm25_only`; ML modes selectable), `POST /answer` (default `bm25_only`) with Pydantic validation and Swagger UI at `/docs`. See [docs/api_documentation.md](docs/api_documentation.md).
+- **9 routes:** `/` (Hero + Cubes Grid + orbital 3D Knowledge Core + Parallax Showcase + Raindrop Shader + optional Cinematic Intro), `/search`, `/ask`, `/knowledge`, `/galaxy` (3D cluster graph + 2D fallback), `/analytics` (5 animated tabs + bright theme-independent Recharts palette), `/architecture` (interactive animated System Flow), `/documentation` (searchable 23-doc library + reader with TOC & progress bar), `/settings`.
+- **5 exact selectable themes:**
+  - **Violet Studio** *(default)*: `#181821` · `#312C3E` · `#8A63D2` · `#FFFFFF`
+  - **Obsidian Luxe**: `#000000` · `#1F150C` · `#412D15` · `#E1DCC9`
+  - **Olive Matrix**: `#0A0C09` · `#1B1F1A` · `#2D3F0E` · `#8CB31D`
+  - **Crimson Noir**: `#000000` · `#830000` · `#BC0202` · `#FF0000`
+  - **Arctic Glass** *(light)*: `#EFFFFD` · `#B8FFF9` · `#85F4FF` · `#42C2FF`
+- **Data visualization palette:** Bright, consistent series colors (`#818CF8`, `#38BDF8`, `#34D399`, `#FBBF24`, `#F472B6`, `#A78BFA`, `#22D3EE`, `#FB7185`, with accessible darker variants on Arctic Glass) decoupled from theme accents.
+- **UI docs:** [docs/ui_design_system.md](docs/ui_design_system.md) | [docs/ui_refinement_report.md](docs/ui_refinement_report.md) | [docs/ui_testing_report.md](docs/ui_testing_report.md) | [docs/frontend_architecture.md](docs/frontend_architecture.md) | [docs/frontend_setup.md](docs/frontend_setup.md) | [docs/frontend_component_attributions.md](docs/frontend_component_attributions.md)
 
 ---
 
-## Installation & Windows CMD Commands
+## Project Structure
 
-Uses the existing `venv\` (Python `3.10.11`, CPU-only; all dependencies already declared in `requirements.txt`):
+```text
+Haystack_Practice_Project/
+├── api.py                  # FastAPI REST backend (6 core + 7 read-only routes)
+├── app.py                  # Preserved Streamlit 5-tab fallback UI
+├── requirements.txt        # Pinned Python 3.10 dependencies
+├── data/                   # 8 CSV datasets (180 docs, 360 pairs, splits, ML/scored)
+├── preprocessing/          # Reusable pipeline.py
+├── src/                    # Ingestion, features, modeling, CV, tuning, reranking, QA, packaging
+├── models/                 # 6 .pkl artifacts, CSV/JSON evaluations, plots, model_card.md
+├── notebooks/              # 5 executed Jupyter notebooks (Weeks 2–4)
+├── outputs/figures/        # 17 EDA, model, CV, learning curve & ranking figures
+├── docs/                   # Weekly reports, final report, viva, demo, UI & API docs, PNGs
+├── tests/                  # Smoke test + Phase 3–6 + production pipeline + QA regression
+├── scripts/                # Windows launchers (start_backend.bat, start_frontend.bat, start_haystack.bat)
+└── frontend/               # Next.js 16 + React 19 + TypeScript + Tailwind v4 + Aceternity + Three.js
+```
 
+---
+
+## Installation & Startup Commands (Windows)
+
+### Prerequisites
+- Existing Python `3.10.11` virtual environment (`venv\`)
+- Node.js `v22+` and npm `10+` (for `frontend/`)
+
+### 1. Combined Launcher
 ```cmd
-:: Activate original venv
-venv\Scripts\activate.bat
+scripts\start_haystack.bat
+```
 
-:: Launch Streamlit UI
-venv\Scripts\python.exe -m streamlit run app.py
-
-:: Launch FastAPI REST service (separate terminal, localhost only)
+### 2. Backend (FastAPI — `http://127.0.0.1:8000` / `/docs`)
+```cmd
 venv\Scripts\python.exe -m uvicorn api:app --host 127.0.0.1 --port 8000
+```
 
-:: Reproduce evaluation & production model package
-venv\Scripts\python.exe src\evaluate_ranking.py
-venv\Scripts\python.exe src\package_model.py
+### 3. Frontend (Next.js — `http://localhost:3000`)
+```cmd
+:: Development mode
+npm --prefix frontend run dev
 
-:: Run all verification suites
+:: Production build & start
+npm --prefix frontend run build
+npm --prefix frontend run start -- --port 3000
+```
+
+### 4. Original Streamlit Fallback (`http://localhost:8501`)
+```cmd
+venv\Scripts\python.exe -m streamlit run app.py
+```
+
+### 5. Run Backend Regression Tests & Reproducibility
+```cmd
 venv\Scripts\python.exe tests\smoke_test_haystack.py
 venv\Scripts\python.exe tests\test_phase3.py
 venv\Scripts\python.exe tests\test_phase4.py
@@ -120,25 +173,28 @@ venv\Scripts\python.exe -m pip check
 
 ---
 
-## Documentation Index
+## Screenshots
 
-- [docs/final_project_report.md](docs/final_project_report.md)
-- [docs/deliverables_checklist.md](docs/deliverables_checklist.md)
-- [docs/final_submission_checklist.md](docs/final_submission_checklist.md)
-- [docs/viva_preparation.md](docs/viva_preparation.md)
-- [docs/demo_script.md](docs/demo_script.md)
-- [docs/ranking_evaluation.md](docs/ranking_evaluation.md)
-- [docs/model_performance.md](docs/model_performance.md)
-- [docs/api_documentation.md](docs/api_documentation.md)
-- [docs/user_guide.md](docs/user_guide.md)
-- [docs/week1_report.md](docs/week1_report.md) | [docs/week2_report.md](docs/week2_report.md) | [docs/week3_report.md](docs/week3_report.md) | [docs/week4_report.md](docs/week4_report.md)
-- [models/model_card.md](models/model_card.md)
+- Existing verified captures in `docs/`:
+  - [docs/week1_output.png](docs/week1_output.png) — Streamlit Week 1 application (`648 KB`)
+  - [docs/screenshot_swagger.png](docs/screenshot_swagger.png) — FastAPI Swagger UI (`143 KB`)
+- **Manual capture pending:** Next.js frontend screenshots (`docs/ui_screenshots/`) across the 5 themes and 9 routes.
 
 ---
 
-## Limitations, Future Improvements & Pending Manual Actions
+## Known Limitations & Remaining Manual Steps
 
-- **Limitations:** Synthetic educational KB with lexical shortcuts; only `9` held-out queries (repeatedly evaluated across Phases 4–6); incomplete corpus judgments (`10/180` docs per query); uncalibrated relevance scores; extractive-only QA.
-- **Upstream Haystack clone status:** Only the official `haystack-ai==3.3.0` PyPI package is installed; upstream `deepset-ai/haystack` has not been cloned.
-- **Future improvements:** Real human-labeled query logs, compact local dense/hybrid embeddings (compatible with RTX 4050 6 GB), persistent vector store, probability calibration, and containerization.
-- **Pending manual actions:** Genuine browser screenshots (`docs/week1_output.png`), upstream clone check with mentor, Git commit on `main`, GitHub push, and portal submission.
+- **Synthetic corpus & lexical shortcuts:** Educational KB (`180` docs); only `9` held-out queries (repeatedly evaluated across Phases 4–6); incomplete full-corpus judgments (`10/180` docs/query); uncalibrated ML relevance scores; extractive-only QA.
+- **Frontend automated testing:** No Jest/Playwright unit test script is configured in `frontend/package.json`; verification uses strict `tsc`, ESLint, `next build`, and live HTTP/proxy probes.
+- **Upstream Haystack reference clone:** The official `deepset-ai/haystack` repository is cloned **separately** at `C:\Users\mr027\OneDrive\Documents\CYNARIS\Haystack_Official_Reference` (verified read-only commit `604d296`). Note: this separate clone is for reference only — upstream repository examples were **not** executed; the practice project runs the official `haystack-ai==3.3.0` PyPI package inside `venv\`.
+- **Pending manual actions:** Visual browser check & Next.js screenshots (`docs/ui_screenshots/`), Git staging/commit/push to `origin` (`https://github.com/Yaswanth-Reddy-Papari/CYNARIS-Haystack-Practice-Project`), and portal submission.
+
+---
+
+## Documentation Index
+
+- [docs/final_project_report.md](docs/final_project_report.md) | [docs/deliverables_checklist.md](docs/deliverables_checklist.md) | [docs/final_submission_checklist.md](docs/final_submission_checklist.md)
+- [docs/viva_preparation.md](docs/viva_preparation.md) | [docs/demo_script.md](docs/demo_script.md)
+- [docs/ranking_evaluation.md](docs/ranking_evaluation.md) | [docs/model_performance.md](docs/model_performance.md) | [docs/api_documentation.md](docs/api_documentation.md) | [docs/user_guide.md](docs/user_guide.md)
+- [docs/week1_report.md](docs/week1_report.md) | [docs/week2_report.md](docs/week2_report.md) | [docs/week3_report.md](docs/week3_report.md) | [docs/week4_report.md](docs/week4_report.md)
+- [models/model_card.md](models/model_card.md)

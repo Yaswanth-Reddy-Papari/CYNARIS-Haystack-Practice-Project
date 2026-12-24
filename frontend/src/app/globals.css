@@ -1,0 +1,417 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="violet-studio"], [data-theme="obsidian-luxe"], [data-theme="olive-matrix"], [data-theme="crimson-noir"], .dark, .dark *));
+
+/* ========================================================================== */
+/* THEME 01 — VIOLET STUDIO (Default)                                         */
+/* Exact palette: #8A63D2 · #312C3E · #181821 · #FFFFFF                       */
+/* ========================================================================== */
+:root,
+[data-theme="violet-studio"] {
+  --bg-primary: #181821;
+  --bg-secondary: #221f2e;
+  --bg-surface: #312c3e;
+  --bg-card: rgba(49, 44, 62, 0.62);
+  --bg-elevated: rgba(62, 54, 80, 0.82);
+  --bg-input: rgba(34, 31, 46, 0.72);
+  --bg-nav: rgba(28, 25, 39, 0.66);
+  --bg-glass: rgba(49, 44, 62, 0.48);
+  --bg-hover: rgba(138, 99, 210, 0.16);
+  --bg-selected: rgba(138, 99, 210, 0.24);
+  --accent-primary: #8a63d2;
+  --accent-secondary: #c4b5fd;
+  --accent-fg: #ffffff;
+  --text-primary: #ffffff;
+  --text-muted: #c2bcd1;
+  --border-subtle: rgba(255, 255, 255, 0.13);
+  --border-strong: rgba(138, 99, 210, 0.58);
+  --focus-ring: rgba(138, 99, 210, 0.5);
+  --code-bg: #13111c;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #fb7185;
+  --status-ok: #34d399;
+  --status-warn: #fbbf24;
+  --status-err: #fb7185;
+  --glow-soft: rgba(138, 99, 210, 0.22);
+  --glow-secondary: rgba(196, 181, 253, 0.14);
+  color-scheme: dark;
+}
+
+/* ========================================================================== */
+/* THEME 02 — OBSIDIAN LUXE                                                   */
+/* Exact palette: #000000 · #1F150C · #412D15 · #E1DCC9                       */
+/* ========================================================================== */
+[data-theme="obsidian-luxe"] {
+  --bg-primary: #000000;
+  --bg-secondary: #150e08;
+  --bg-surface: #1f150c;
+  --bg-card: rgba(31, 21, 12, 0.72);
+  --bg-elevated: rgba(65, 45, 21, 0.78);
+  --bg-input: rgba(22, 15, 9, 0.8);
+  --bg-nav: rgba(22, 15, 9, 0.72);
+  --bg-glass: rgba(31, 21, 12, 0.58);
+  --bg-hover: rgba(225, 220, 201, 0.1);
+  --bg-selected: rgba(65, 45, 21, 0.82);
+  --accent-primary: #e1dcc9;
+  --accent-secondary: #a3845a;
+  --accent-fg: #000000;
+  --text-primary: #e1dcc9;
+  --text-muted: #b9b09c;
+  --border-subtle: rgba(225, 220, 201, 0.16);
+  --border-strong: rgba(225, 220, 201, 0.45);
+  --focus-ring: rgba(225, 220, 201, 0.4);
+  --code-bg: #120c07;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #fb7185;
+  --status-ok: #b9ccb0;
+  --status-warn: #d8c69b;
+  --status-err: #d99a91;
+  --glow-soft: rgba(225, 220, 201, 0.12);
+  --glow-secondary: rgba(65, 45, 21, 0.34);
+  color-scheme: dark;
+}
+
+/* ========================================================================== */
+/* THEME 03 — OLIVE MATRIX                                                    */
+/* Exact palette: #0A0C09 · #1B1F1A · #2D3F0E · #8CB31D                       */
+/* ========================================================================== */
+[data-theme="olive-matrix"] {
+  --bg-primary: #0a0c09;
+  --bg-secondary: #131712;
+  --bg-surface: #1b1f1a;
+  --bg-card: rgba(27, 31, 26, 0.72);
+  --bg-elevated: rgba(45, 63, 14, 0.76);
+  --bg-input: rgba(18, 22, 17, 0.8);
+  --bg-nav: rgba(18, 22, 17, 0.72);
+  --bg-glass: rgba(27, 31, 26, 0.58);
+  --bg-hover: rgba(140, 179, 29, 0.14);
+  --bg-selected: rgba(45, 63, 14, 0.88);
+  --accent-primary: #8cb31d;
+  --accent-secondary: #b8db4b;
+  --accent-fg: #0a0c09;
+  --text-primary: #edf2e4;
+  --text-muted: #b0baa6;
+  --border-subtle: rgba(237, 242, 228, 0.14);
+  --border-strong: rgba(140, 179, 29, 0.54);
+  --focus-ring: rgba(140, 179, 29, 0.45);
+  --code-bg: #111510;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #fb7185;
+  --status-ok: #a6cb3f;
+  --status-warn: #d9c46c;
+  --status-err: #e08d8d;
+  --glow-soft: rgba(140, 179, 29, 0.18);
+  --glow-secondary: rgba(45, 63, 14, 0.36);
+  color-scheme: dark;
+}
+
+/* ========================================================================== */
+/* THEME 04 — CRIMSON NOIR                                                    */
+/* Exact palette: #000000 · #830000 · #BC0202 · #FF0000                       */
+/* ========================================================================== */
+[data-theme="crimson-noir"] {
+  --bg-primary: #000000;
+  --bg-secondary: #120404;
+  --bg-surface: #1b0606;
+  --bg-card: rgba(27, 6, 6, 0.72);
+  --bg-elevated: rgba(54, 8, 8, 0.76);
+  --bg-input: rgba(18, 4, 4, 0.84);
+  --bg-nav: rgba(16, 4, 4, 0.74);
+  --bg-glass: rgba(27, 6, 6, 0.58);
+  --bg-hover: rgba(188, 2, 2, 0.22);
+  --bg-selected: rgba(131, 0, 0, 0.55);
+  --accent-primary: #ff0000;
+  --accent-secondary: #ff5c5c;
+  --accent-fg: #ffffff;
+  --text-primary: #f5f5f5;
+  --text-muted: #c2c2c2;
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --border-strong: rgba(188, 2, 2, 0.68);
+  --focus-ring: rgba(255, 0, 0, 0.45);
+  --code-bg: #120404;
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #ff8a8a;
+  --status-ok: #34d399;
+  --status-warn: #fbbf24;
+  --status-err: #ff8a8a;
+  --glow-soft: rgba(188, 2, 2, 0.22);
+  --glow-secondary: rgba(131, 0, 0, 0.28);
+  color-scheme: dark;
+}
+
+/* ========================================================================== */
+/* THEME 05 — ARCTIC GLASS (Light)                                            */
+/* Exact palette: #EFFFFD · #B8FFF9 · #85F4FF · #42C2FF                       */
+/* ========================================================================== */
+[data-theme="arctic-glass"] {
+  --bg-primary: #effffd;
+  --bg-secondary: #dcfcf9;
+  --bg-surface: #b8fff9;
+  --bg-card: rgba(255, 255, 255, 0.78);
+  --bg-elevated: rgba(255, 255, 255, 0.92);
+  --bg-input: rgba(255, 255, 255, 0.88);
+  --bg-nav: rgba(255, 255, 255, 0.66);
+  --bg-glass: rgba(184, 255, 249, 0.52);
+  --bg-hover: rgba(66, 194, 255, 0.18);
+  --bg-selected: rgba(133, 244, 255, 0.68);
+  --accent-primary: #42c2ff;
+  --accent-secondary: #0284c7;
+  --accent-fg: #06202e;
+  --text-primary: #0b1f2a;
+  --text-muted: #2d4e5f;
+  --border-subtle: rgba(11, 31, 42, 0.12);
+  --border-strong: rgba(2, 132, 199, 0.45);
+  --focus-ring: rgba(66, 194, 255, 0.55);
+  --code-bg: #dff7f5;
+  --success: #059669;
+  --warning: #d97706;
+  --error: #e11d48;
+  --status-ok: #059669;
+  --status-warn: #d97706;
+  --status-err: #e11d48;
+  --glow-soft: rgba(66, 194, 255, 0.22);
+  --glow-secondary: rgba(133, 244, 255, 0.28);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  transition: background-color 0.32s ease, color 0.32s ease, border-color 0.32s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Rich ambient illumination so dark themes stay luminous and alive */
+.ambient-backdrop {
+  background-image:
+    radial-gradient(circle at 14% 12%, var(--glow-soft), transparent 44%),
+    radial-gradient(circle at 86% 18%, var(--glow-secondary), transparent 42%),
+    radial-gradient(circle at 52% 92%, var(--glow-soft), transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Frosted glossy surfaces */
+.surface-subtle {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: background-color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.surface-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 30px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.28s ease, border-color 0.22s ease, box-shadow 0.28s ease, transform 0.22s ease;
+}
+
+.surface-glass {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
+    0 12px 36px rgba(0, 0, 0, 0.22);
+  transition: background-color 0.28s ease, border-color 0.22s ease, box-shadow 0.28s ease;
+}
+
+[data-theme="arctic-glass"] .surface-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(11, 31, 42, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px rgba(2, 132, 199, 0.08);
+}
+
+[data-theme="arctic-glass"] .surface-glass {
+  background: rgba(255, 255, 255, 0.68);
+  border-color: rgba(2, 132, 199, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px rgba(2, 132, 199, 0.12);
+}
+
+.accent-text {
+  background-image: linear-gradient(115deg, var(--accent-primary), var(--accent-secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="obsidian-luxe"] .accent-text {
+  background-image: linear-gradient(115deg, #e1dcc9, #c4b393);
+}
+
+[data-theme="arctic-glass"] .accent-text {
+  background-image: linear-gradient(115deg, #0284c7, #42c2ff);
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  color: var(--accent-fg);
+  box-shadow: 0 6px 20px var(--glow-soft);
+  transition: opacity 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+}
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.92;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px var(--glow-soft);
+}
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Animated pipeline connector pulse (System Flow) */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+.flow-connector-animated {
+  stroke-dasharray: 6 8;
+  animation: flowDash 1.4s linear infinite;
+}
+
+/* Soft ambient shimmer for interactive glass buttons */
+@keyframes glassPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 0.95; }
+}
+
+/* Reduced motion */
+[data-reduced-motion="true"] *,
+[data-reduced-motion="true"] *::before,
+[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Refined markdown typography inside /documentation */
+.doc-prose h1 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+.doc-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+.doc-prose h3 {
+  font-size: 1.04rem;
+  font-weight: 600;
+  margin-top: 1.35rem;
+  margin-bottom: 0.45rem;
+  color: var(--text-primary);
+}
+.doc-prose p,
+.doc-prose li {
+  color: var(--text-muted);
+  line-height: 1.75;
+  font-size: 0.95rem;
+}
+.doc-prose p {
+  margin-bottom: 0.95rem;
+}
+.doc-prose ul,
+.doc-prose ol {
+  margin-left: 1.35rem;
+  margin-bottom: 1rem;
+  list-style: revert;
+}
+.doc-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  padding: 0.12rem 0.4rem;
+  border-radius: 6px;
+  background: var(--code-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+.doc-prose pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin-bottom: 1.15rem;
+}
+.doc-prose pre code {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--text-primary);
+}
+.doc-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.2rem 0;
+  font-size: 0.85rem;
+  display: block;
+  overflow-x: auto;
+}
+.doc-prose th,
+.doc-prose td {
+  border: 1px solid var(--border-subtle);
+  padding: 0.55rem 0.75rem;
+  text-align: left;
+  color: var(--text-muted);
+}
+.doc-prose th {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.doc-prose strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.doc-prose a {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+[data-theme="arctic-glass"] .doc-prose a {
+  color: var(--accent-secondary);
+}

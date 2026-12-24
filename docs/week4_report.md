@@ -2,7 +2,7 @@
 
 **Project:** Haystack — Intelligent Document Search and Question Answering System  
 **Program:** CYNARIS AI/ML Internship Practice Project  
-**Status:** **All 5 days complete and verified** (manual screenshot, upstream clone check, Git commit/push, and portal submission remain pending user action).
+**Status:** **All 5 days complete and verified** (upstream `deepset-ai/haystack` reference clone verified separately at commit `604d296`; latest frontend Git commit/push and portal submission remain pending user approval).
 
 ---
 

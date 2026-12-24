@@ -25,7 +25,7 @@ Use this checklist before pushing to GitHub and submitting on the CYNARIS portal
 - [ ] Capture **FastAPI Swagger UI** screenshot (`docs/screenshot_swagger.png`) at `http://127.0.0.1:8000/docs`
 
 ## C. Pending Manual GitHub & Portal Actions (Not Performed by Agent)
-- [ ] Confirm with mentor whether cloning the upstream `deepset-ai/haystack` repo is required (only `haystack-ai==3.3.0` from PyPI is currently installed)
+- [x] Official upstream `deepset-ai/haystack` repository verified separately at `C:\Users\mr027\OneDrive\Documents\CYNARIS\Haystack_Official_Reference` (commit `604d296`; reference clone only — upstream examples were not executed; this app uses `haystack-ai==3.3.0` from PyPI)
 - [ ] Review `git status` and note that `README.md` / draft reports contain local `file:///` links — optionally convert any `file:///` links to relative GitHub links before pushing
 - [ ] Run `git add .` and `git commit -m "Complete Haystack Search & QA internship project"` on `main`
 - [ ] Create your GitHub repository, add remote (`git remote add origin <URL>`), and push (`git push -u origin main`)

@@ -23,7 +23,7 @@
 ## 2. Official Haystack Framework Usage & Upstream Cloning Status
 
 - **How Haystack is Used:** Uses the official `haystack-ai==3.3.0` library installed inside `venv\`, building modular search pipelines with `Document`, `Pipeline`, `InMemoryDocumentStore`, and `InMemoryBM25Retriever` — completely offline with no API keys or downloaded neural models.
-- **Upstream Cloning Requirement Status:** The upstream `deepset-ai/haystack` Git repository has **not** been cloned into this project workspace. Only the official `haystack-ai` PyPI package is installed. If a reviewer requires a local clone for source-level reading, it should be cloned separately as a manual action.
+- **Upstream Cloning Requirement Status:** The official upstream `deepset-ai/haystack` Git repository is cloned **separately** for reference at `C:\Users\mr027\OneDrive\Documents\CYNARIS\Haystack_Official_Reference` (verified read-only commit `604d296`). Cloning is kept distinct from execution: upstream repository examples were **not** run, and this project executes the official `haystack-ai==3.3.0` PyPI package installed in `venv\`.
 
 ---
 

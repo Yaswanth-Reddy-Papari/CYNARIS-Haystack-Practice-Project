@@ -14,7 +14,7 @@ Legend: `[x]` Complete & verified | `[ ]` Pending manual user action
 - [x] Draft Week 1 report (`docs/week1_report.md`)
 - [x] `docs/week1_output.png` present on disk (captured by user)
 - [ ] **Manual:** Capture updated search/QA/performance/Swagger screenshots (see `docs/final_submission_checklist.md`)
-- [ ] **Manual:** Upstream `deepset-ai/haystack` Git repository clone (if explicitly required by mentor; PyPI package `haystack-ai==3.3.0` is installed)
+- [x] Official upstream `deepset-ai/haystack` reference clone verified separately at `C:\Users\mr027\OneDrive\Documents\CYNARIS\Haystack_Official_Reference` (commit `604d296`, read-only reference; project executes `haystack-ai==3.3.0` PyPI package — upstream repo examples not executed)
 
 ## Week 2 — Dataset, EDA, Feature Engineering & Preprocessing
 - [x] Official raw dataset (`data/sample_dataset.csv` — 180 unique docs, 12 categories)
@@ -48,7 +48,7 @@ Legend: `[x]` Complete & verified | `[ ]` Pending manual user action
 
 ## Final Submission / Publishing (Manual Actions — Not Performed)
 - [ ] **Manual:** Capture updated screenshots for search/QA/performance/Swagger (note: `docs/week1_output.png` already exists)
-- [ ] **Manual:** Verify upstream Haystack clone requirement with mentor
+- [x] Official upstream `deepset-ai/haystack` reference clone verified separately (commit `604d296`; distinct from running upstream examples)
 - [ ] **Manual:** Review changes, stage, and commit to Git (`main`)
 - [ ] **Manual:** Create/link remote repository and push to GitHub
 - [ ] **Manual:** Submit weekly reports and final project on the CYNARIS internship portal
