@@ -1,0 +1,248 @@
+{
+  "split_metadata": {
+    "random_state": 42,
+    "test_size": 0.25,
+    "cv_splits": 5,
+    "train_queries": 27,
+    "test_queries": 9,
+    "query_overlap_count": 0,
+    "train_rows": 270,
+    "test_rows": 90,
+    "train_pos": 108,
+    "train_neg": 162,
+    "test_pos": 36,
+    "test_neg": 54,
+    "train_query_ids": [
+      "Q_001",
+      "Q_002",
+      "Q_003",
+      "Q_004",
+      "Q_005",
+      "Q_006",
+      "Q_007",
+      "Q_008",
+      "Q_010",
+      "Q_011",
+      "Q_012",
+      "Q_015",
+      "Q_016",
+      "Q_018",
+      "Q_019",
+      "Q_020",
+      "Q_021",
+      "Q_023",
+      "Q_024",
+      "Q_025",
+      "Q_026",
+      "Q_028",
+      "Q_029",
+      "Q_030",
+      "Q_033",
+      "Q_034",
+      "Q_035"
+    ],
+    "test_query_ids": [
+      "Q_009",
+      "Q_013",
+      "Q_014",
+      "Q_017",
+      "Q_022",
+      "Q_027",
+      "Q_031",
+      "Q_032",
+      "Q_036"
+    ],
+    "model_features": [
+      "bm25_score",
+      "query_doc_token_overlap",
+      "query_doc_jaccard",
+      "query_length",
+      "word_count",
+      "char_count",
+      "avg_word_length",
+      "unique_word_ratio",
+      "keyword_count"
+    ]
+  },
+  "rf_cv_candidates": [
+    {
+      "n_estimators": 50,
+      "cv_accuracy_mean": 0.7686666666666667,
+      "cv_accuracy_std": 0.0748806457711945,
+      "cv_precision_mean": 0.7232070707070706,
+      "cv_precision_std": 0.10110880278699924,
+      "cv_recall_mean": 0.68,
+      "cv_recall_std": 0.14781745499094484,
+      "cv_f1_mean": 0.6960930459140178,
+      "cv_f1_std": 0.11237389639388674,
+      "cv_roc_auc_mean": 0.8310324074074075,
+      "cv_roc_auc_std": 0.07262109642111354
+    },
+    {
+      "n_estimators": 100,
+      "cv_accuracy_mean": 0.7693333333333334,
+      "cv_accuracy_std": 0.04995108718647784,
+      "cv_precision_mean": 0.7256933368775473,
+      "cv_precision_std": 0.06483470844787374,
+      "cv_recall_mean": 0.6833333333333333,
+      "cv_recall_std": 0.1140175425099138,
+      "cv_f1_mean": 0.6997101737471814,
+      "cv_f1_std": 0.07546286986506492,
+      "cv_roc_auc_mean": 0.8332268518518517,
+      "cv_roc_auc_std": 0.05833541956880795
+    },
+    {
+      "n_estimators": 200,
+      "cv_accuracy_mean": 0.7840000000000001,
+      "cv_accuracy_std": 0.03832028763519979,
+      "cv_precision_mean": 0.7468434343434344,
+      "cv_precision_std": 0.049171147585987535,
+      "cv_recall_mean": 0.7016666666666667,
+      "cv_recall_std": 0.11551815634108971,
+      "cv_f1_mean": 0.718012981170876,
+      "cv_f1_std": 0.06339380718033352,
+      "cv_roc_auc_mean": 0.8363935185185184,
+      "cv_roc_auc_std": 0.05871463854227089
+    }
+  ],
+  "linear_regression": {
+    "train": {
+      "mae": 0.3168648844435174,
+      "mse": 0.1470594009915848,
+      "rmse": 0.3834832473415036,
+      "r2": 0.38725249586839683
+    },
+    "test": {
+      "mae": 0.31391193341017976,
+      "mse": 0.13975554855801342,
+      "rmse": 0.3738389339782755,
+      "r2": 0.41768521434161077
+    }
+  },
+  "logistic_regression": {
+    "cv": {
+      "cv_accuracy_mean": 0.7786666666666668,
+      "cv_accuracy_std": 0.08103771412812132,
+      "cv_precision_mean": 0.7376811594202899,
+      "cv_precision_std": 0.12300391129072538,
+      "cv_recall_mean": 0.73,
+      "cv_recall_std": 0.11335784048754634,
+      "cv_f1_mean": 0.7261245214733586,
+      "cv_f1_std": 0.08927742394927327,
+      "cv_roc_auc_mean": 0.8515925925925926,
+      "cv_roc_auc_std": 0.08291124896997586
+    },
+    "test": {
+      "accuracy": 0.8,
+      "precision": 0.725,
+      "recall": 0.8055555555555556,
+      "f1": 0.7631578947368421,
+      "roc_auc": 0.8641975308641976,
+      "confusion_matrix": [
+        [
+          43,
+          11
+        ],
+        [
+          7,
+          29
+        ]
+      ],
+      "classification_report": "                precision    recall  f1-score   support\n\nirrelevant (0)       0.86      0.80      0.83        54\n  relevant (1)       0.72      0.81      0.76        36\n\n      accuracy                           0.80        90\n     macro avg       0.79      0.80      0.80        90\n  weighted avg       0.81      0.80      0.80        90\n"
+    }
+  },
+  "decision_tree": {
+    "cv": {
+      "cv_accuracy_mean": 0.7393333333333334,
+      "cv_accuracy_std": 0.05061400772293949,
+      "cv_precision_mean": 0.6698493890309747,
+      "cv_precision_std": 0.067449059069514,
+      "cv_recall_mean": 0.6950000000000001,
+      "cv_recall_std": 0.14333333333333337,
+      "cv_f1_mean": 0.674532329092439,
+      "cv_f1_std": 0.08439895062955247,
+      "cv_roc_auc_mean": 0.7385925925925925,
+      "cv_roc_auc_std": 0.049564137619828065
+    },
+    "test": {
+      "accuracy": 0.7333333333333333,
+      "precision": 0.6153846153846154,
+      "recall": 0.8888888888888888,
+      "f1": 0.7272727272727273,
+      "roc_auc": 0.8243312757201645,
+      "confusion_matrix": [
+        [
+          34,
+          20
+        ],
+        [
+          4,
+          32
+        ]
+      ],
+      "classification_report": "                precision    recall  f1-score   support\n\nirrelevant (0)       0.89      0.63      0.74        54\n  relevant (1)       0.62      0.89      0.73        36\n\n      accuracy                           0.73        90\n     macro avg       0.76      0.76      0.73        90\n  weighted avg       0.78      0.73      0.73        90\n"
+    }
+  },
+  "random_forest": {
+    "best_n_estimators": 200,
+    "cv": {
+      "n_estimators": 200,
+      "cv_accuracy_mean": 0.7840000000000001,
+      "cv_accuracy_std": 0.03832028763519979,
+      "cv_precision_mean": 0.7468434343434344,
+      "cv_precision_std": 0.049171147585987535,
+      "cv_recall_mean": 0.7016666666666667,
+      "cv_recall_std": 0.11551815634108971,
+      "cv_f1_mean": 0.718012981170876,
+      "cv_f1_std": 0.06339380718033352,
+      "cv_roc_auc_mean": 0.8363935185185184,
+      "cv_roc_auc_std": 0.05871463854227089
+    },
+    "test": {
+      "accuracy": 0.7777777777777778,
+      "precision": 0.7222222222222222,
+      "recall": 0.7222222222222222,
+      "f1": 0.7222222222222222,
+      "roc_auc": 0.8451646090534979,
+      "confusion_matrix": [
+        [
+          44,
+          10
+        ],
+        [
+          10,
+          26
+        ]
+      ],
+      "classification_report": "                precision    recall  f1-score   support\n\nirrelevant (0)       0.81      0.81      0.81        54\n  relevant (1)       0.72      0.72      0.72        36\n\n      accuracy                           0.78        90\n     macro avg       0.77      0.77      0.77        90\n  weighted avg       0.78      0.78      0.78        90\n"
+    }
+  },
+  "best_classifier": {
+    "task_type": "classification",
+    "model_name": "logistic_regression",
+    "display_name": "Logistic Regression",
+    "model_class": "sklearn.linear_model.LogisticRegression",
+    "preprocessing": "SimpleImputer(median) -> StandardScaler",
+    "hyperparameters": "class_weight='balanced', max_iter=1000, random_state=42",
+    "cv_accuracy_mean": 0.778667,
+    "cv_accuracy_std": 0.081038,
+    "cv_precision_mean": 0.737681,
+    "cv_precision_std": 0.123004,
+    "cv_recall_mean": 0.73,
+    "cv_recall_std": 0.113358,
+    "cv_f1_mean": 0.726125,
+    "cv_f1_std": 0.089277,
+    "cv_roc_auc_mean": 0.851593,
+    "cv_roc_auc_std": 0.082911,
+    "test_accuracy": 0.8,
+    "test_precision": 0.725,
+    "test_recall": 0.805556,
+    "test_f1": 0.763158,
+    "test_roc_auc": 0.864198,
+    "test_mae": NaN,
+    "test_mse": NaN,
+    "test_rmse": NaN,
+    "test_r2": NaN,
+    "is_best_classifier": true
+  }
+}

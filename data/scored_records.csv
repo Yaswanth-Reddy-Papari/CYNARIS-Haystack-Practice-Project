@@ -1,0 +1,361 @@
+pair_id,query_id,document_id,category,split,relevance_label,evaluation_scope,lr_predicted_label,lr_relevance_probability,dt_predicted_label,dt_relevance_probability,rf_predicted_label,rf_relevance_probability,best_model_name,predicted_label,relevance_probability
+PAIR_001,Q_001,DOC_001,Python programming,train,1,in_sample_train,1,0.919515,1,0.966102,1,0.93,logistic_regression,1,0.919515
+PAIR_002,Q_001,DOC_010,Python programming,train,1,in_sample_train,1,0.828816,1,0.580645,1,0.84,logistic_regression,1,0.828816
+PAIR_003,Q_001,DOC_008,Python programming,train,1,in_sample_train,0,0.324136,1,0.580645,1,0.69,logistic_regression,0,0.324136
+PAIR_004,Q_001,DOC_013,Python programming,train,1,in_sample_train,0,0.441469,1,0.555556,1,0.755,logistic_regression,0,0.441469
+PAIR_005,Q_001,DOC_151,Data preprocessing,train,0,in_sample_train,0,0.18824,0,0.04,0,0.04,logistic_regression,0,0.18824
+PAIR_006,Q_001,DOC_154,Data preprocessing,train,0,in_sample_train,0,0.167446,1,0.580645,0,0.125,logistic_regression,0,0.167446
+PAIR_007,Q_001,DOC_158,Data preprocessing,train,0,in_sample_train,0,0.142042,0,0.04,0,0.015,logistic_regression,0,0.142042
+PAIR_008,Q_001,DOC_047,Deep learning,train,0,in_sample_train,0,0.258098,1,0.580645,0,0.04,logistic_regression,0,0.258098
+PAIR_009,Q_001,DOC_097,Information retrieval,train,0,in_sample_train,0,0.155014,0,0.04,0,0.045,logistic_regression,0,0.155014
+PAIR_010,Q_001,DOC_147,Streamlit,train,0,in_sample_train,0,0.257235,0,0.0,0,0.2,logistic_regression,0,0.257235
+PAIR_011,Q_002,DOC_002,Python programming,train,1,in_sample_train,1,0.9957,1,0.966102,1,0.895,logistic_regression,1,0.9957
+PAIR_012,Q_002,DOC_008,Python programming,train,1,in_sample_train,1,0.764317,1,0.72,1,0.865,logistic_regression,1,0.764317
+PAIR_013,Q_002,DOC_013,Python programming,train,1,in_sample_train,1,0.764298,1,0.72,1,0.8,logistic_regression,1,0.764298
+PAIR_014,Q_002,DOC_007,Python programming,train,1,in_sample_train,0,0.425917,1,0.580645,1,0.775,logistic_regression,0,0.425917
+PAIR_015,Q_002,DOC_121,FastAPI,train,0,in_sample_train,1,0.927593,1,0.72,0,0.26,logistic_regression,1,0.927593
+PAIR_016,Q_002,DOC_122,FastAPI,train,0,in_sample_train,0,0.180791,1,0.580645,0,0.093,logistic_regression,0,0.180791
+PAIR_017,Q_002,DOC_132,FastAPI,train,0,in_sample_train,0,0.076407,0,0.222222,0,0.05,logistic_regression,0,0.076407
+PAIR_018,Q_002,DOC_078,Haystack,train,0,in_sample_train,0,0.374243,0,0.0,0,0.215,logistic_regression,0,0.374243
+PAIR_019,Q_002,DOC_143,Streamlit,train,0,in_sample_train,0,0.163074,0,0.04,0,0.015,logistic_regression,0,0.163074
+PAIR_020,Q_002,DOC_028,Artificial intelligence,train,0,in_sample_train,0,0.205627,0,0.04,0,0.07,logistic_regression,0,0.205627
+PAIR_021,Q_003,DOC_003,Python programming,train,1,in_sample_train,1,0.775049,1,0.72,1,0.925,logistic_regression,1,0.775049
+PAIR_022,Q_003,DOC_007,Python programming,train,1,in_sample_train,1,0.818967,1,0.72,1,0.915,logistic_regression,1,0.818967
+PAIR_023,Q_003,DOC_014,Python programming,train,1,in_sample_train,0,0.361306,1,0.580645,1,0.755,logistic_regression,0,0.361306
+PAIR_024,Q_003,DOC_004,Python programming,train,1,in_sample_train,0,0.498007,1,0.555556,1,0.705,logistic_regression,0,0.498007
+PAIR_025,Q_003,DOC_130,FastAPI,train,0,in_sample_train,0,0.142376,0,0.222222,0,0.02,logistic_regression,0,0.142376
+PAIR_026,Q_003,DOC_134,FastAPI,train,0,in_sample_train,1,0.658596,0,0.12,0,0.13,logistic_regression,1,0.658596
+PAIR_027,Q_003,DOC_125,FastAPI,train,0,in_sample_train,0,0.234792,1,0.580645,0,0.47203,logistic_regression,0,0.234792
+PAIR_028,Q_003,DOC_109,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.436034,1,0.555556,0,0.28,logistic_regression,0,0.436034
+PAIR_029,Q_003,DOC_174,Model evaluation,train,0,in_sample_train,0,0.061189,0,0.222222,0,0.005,logistic_regression,0,0.061189
+PAIR_030,Q_003,DOC_059,Deep learning,train,0,in_sample_train,0,0.177531,0,0.04,0,0.0,logistic_regression,0,0.177531
+PAIR_031,Q_004,DOC_022,Artificial intelligence,train,1,in_sample_train,1,0.996406,1,0.9,1,0.985,logistic_regression,1,0.996406
+PAIR_032,Q_004,DOC_020,Artificial intelligence,train,1,in_sample_train,1,0.532975,0,0.5,1,0.855,logistic_regression,1,0.532975
+PAIR_033,Q_004,DOC_025,Artificial intelligence,train,1,in_sample_train,0,0.440114,0,0.5,1,0.68,logistic_regression,0,0.440114
+PAIR_034,Q_004,DOC_028,Artificial intelligence,train,1,in_sample_train,1,0.598143,1,1.0,1,0.91,logistic_regression,1,0.598143
+PAIR_035,Q_004,DOC_106,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.491441,1,0.6,0,0.215,logistic_regression,0,0.491441
+PAIR_036,Q_004,DOC_110,Retrieval-Augmented Generation,train,0,in_sample_train,1,0.557936,0,0.0,0,0.18,logistic_regression,1,0.557936
+PAIR_037,Q_004,DOC_111,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.304112,0,0.0,0,0.038,logistic_regression,0,0.304112
+PAIR_038,Q_004,DOC_155,Data preprocessing,train,0,in_sample_train,0,0.298378,0,0.04,0,0.028,logistic_regression,0,0.298378
+PAIR_039,Q_004,DOC_040,Machine learning,train,0,in_sample_train,0,0.218304,0,0.04,0,0.005,logistic_regression,0,0.218304
+PAIR_040,Q_004,DOC_090,Haystack,train,0,in_sample_train,0,0.171263,0,0.222222,0,0.045,logistic_regression,0,0.171263
+PAIR_041,Q_005,DOC_021,Artificial intelligence,train,1,in_sample_train,1,0.746012,1,0.72,1,0.965,logistic_regression,1,0.746012
+PAIR_042,Q_005,DOC_023,Artificial intelligence,train,1,in_sample_train,1,0.972096,1,1.0,1,0.995,logistic_regression,1,0.972096
+PAIR_043,Q_005,DOC_020,Artificial intelligence,train,1,in_sample_train,1,0.908781,1,0.9,1,0.805,logistic_regression,1,0.908781
+PAIR_044,Q_005,DOC_028,Artificial intelligence,train,1,in_sample_train,1,0.516876,0,0.12,1,0.805,logistic_regression,1,0.516876
+PAIR_045,Q_005,DOC_166,Model evaluation,train,0,in_sample_train,0,0.168162,0,0.04,0,0.015,logistic_regression,0,0.168162
+PAIR_046,Q_005,DOC_176,Model evaluation,train,0,in_sample_train,0,0.185616,0,0.04,0,0.005,logistic_regression,0,0.185616
+PAIR_047,Q_005,DOC_180,Model evaluation,train,0,in_sample_train,0,0.151117,0,0.04,0,0.02375,logistic_regression,0,0.151117
+PAIR_048,Q_005,DOC_006,Python programming,train,0,in_sample_train,0,0.232588,1,0.580645,0,0.14,logistic_regression,0,0.232588
+PAIR_049,Q_005,DOC_071,Natural language processing,train,0,in_sample_train,0,0.187052,0,0.222222,0,0.065,logistic_regression,0,0.187052
+PAIR_050,Q_005,DOC_106,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.130279,0,0.04,0,0.0,logistic_regression,0,0.130279
+PAIR_051,Q_006,DOC_024,Artificial intelligence,train,1,in_sample_train,1,0.996579,1,0.966102,1,0.8,logistic_regression,1,0.996579
+PAIR_052,Q_006,DOC_027,Artificial intelligence,train,1,in_sample_train,0,0.211904,1,0.580645,1,0.59,logistic_regression,0,0.211904
+PAIR_053,Q_006,DOC_029,Artificial intelligence,train,1,in_sample_train,0,0.249614,1,0.580645,1,0.665,logistic_regression,0,0.249614
+PAIR_054,Q_006,DOC_017,Artificial intelligence,train,1,in_sample_train,0,0.272791,1,0.580645,1,0.69,logistic_regression,0,0.272791
+PAIR_055,Q_006,DOC_055,Deep learning,train,0,in_sample_train,1,0.757196,1,0.72,0,0.31,logistic_regression,1,0.757196
+PAIR_056,Q_006,DOC_058,Deep learning,train,0,in_sample_train,1,0.853424,1,0.9,0,0.325,logistic_regression,1,0.853424
+PAIR_057,Q_006,DOC_052,Deep learning,train,0,in_sample_train,1,0.841914,1,0.72,0,0.31,logistic_regression,1,0.841914
+PAIR_058,Q_006,DOC_067,Natural language processing,train,0,in_sample_train,0,0.345741,1,0.580645,0,0.17,logistic_regression,0,0.345741
+PAIR_059,Q_006,DOC_117,Retrieval-Augmented Generation,train,0,in_sample_train,1,0.588232,0,0.12,0,0.2,logistic_regression,1,0.588232
+PAIR_060,Q_006,DOC_152,Data preprocessing,train,0,in_sample_train,0,0.089439,0,0.222222,0,0.055,logistic_regression,0,0.089439
+PAIR_061,Q_007,DOC_039,Machine learning,train,1,in_sample_train,1,0.997176,1,0.966102,1,0.98,logistic_regression,1,0.997176
+PAIR_062,Q_007,DOC_040,Machine learning,train,1,in_sample_train,1,0.769975,1,0.72,1,0.895,logistic_regression,1,0.769975
+PAIR_063,Q_007,DOC_043,Machine learning,train,1,in_sample_train,0,0.271643,1,0.580645,1,0.715,logistic_regression,0,0.271643
+PAIR_064,Q_007,DOC_042,Machine learning,train,1,in_sample_train,0,0.376916,1,0.555556,1,0.697143,logistic_regression,0,0.376916
+PAIR_065,Q_007,DOC_152,Data preprocessing,train,0,in_sample_train,0,0.468413,1,0.555556,0,0.19,logistic_regression,0,0.468413
+PAIR_066,Q_007,DOC_165,Data preprocessing,train,0,in_sample_train,0,0.400034,0,0.0,0,0.085,logistic_regression,0,0.400034
+PAIR_067,Q_007,DOC_160,Data preprocessing,train,0,in_sample_train,1,0.563975,0,0.12,0,0.17,logistic_regression,1,0.563975
+PAIR_068,Q_007,DOC_083,Haystack,train,0,in_sample_train,0,0.186662,0,0.222222,0,0.135,logistic_regression,0,0.186662
+PAIR_069,Q_007,DOC_133,FastAPI,train,0,in_sample_train,0,0.209672,0,0.04,0,0.065,logistic_regression,0,0.209672
+PAIR_070,Q_007,DOC_003,Python programming,train,0,in_sample_train,0,0.36626,0,0.0,0,0.14,logistic_regression,0,0.36626
+PAIR_071,Q_008,DOC_034,Machine learning,train,1,in_sample_train,1,0.998542,1,1.0,1,0.99,logistic_regression,1,0.998542
+PAIR_072,Q_008,DOC_035,Machine learning,train,1,in_sample_train,1,0.991079,1,0.966102,1,0.985,logistic_regression,1,0.991079
+PAIR_073,Q_008,DOC_032,Machine learning,train,1,in_sample_train,0,0.202084,1,0.580645,1,0.685,logistic_regression,0,0.202084
+PAIR_074,Q_008,DOC_038,Machine learning,train,1,in_sample_train,0,0.290022,1,1.0,1,0.765,logistic_regression,0,0.290022
+PAIR_075,Q_008,DOC_176,Model evaluation,train,0,in_sample_train,0,0.185616,0,0.04,0,0.005,logistic_regression,0,0.185616
+PAIR_076,Q_008,DOC_179,Model evaluation,train,0,in_sample_train,0,0.254465,0,0.04,0,0.065,logistic_regression,0,0.254465
+PAIR_077,Q_008,DOC_173,Model evaluation,train,0,in_sample_train,0,0.179289,0,0.04,0,0.005,logistic_regression,0,0.179289
+PAIR_078,Q_008,DOC_114,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.222872,0,0.222222,0,0.052364,logistic_regression,0,0.222872
+PAIR_079,Q_008,DOC_164,Data preprocessing,train,0,in_sample_train,0,0.180989,0,0.04,0,0.0,logistic_regression,0,0.180989
+PAIR_080,Q_008,DOC_049,Deep learning,train,0,in_sample_train,1,0.63544,0,0.12,0,0.245,logistic_regression,1,0.63544
+PAIR_081,Q_009,DOC_043,Machine learning,test,1,held_out_test,1,0.958999,1,1.0,1,0.885,logistic_regression,1,0.958999
+PAIR_082,Q_009,DOC_044,Machine learning,test,1,held_out_test,1,0.970294,1,0.966102,1,0.825,logistic_regression,1,0.970294
+PAIR_083,Q_009,DOC_042,Machine learning,test,1,held_out_test,1,0.881048,1,0.72,1,0.655,logistic_regression,1,0.881048
+PAIR_084,Q_009,DOC_040,Machine learning,test,1,held_out_test,1,0.86982,1,0.72,1,0.73,logistic_regression,1,0.86982
+PAIR_085,Q_009,DOC_164,Data preprocessing,test,0,held_out_test,1,0.532651,0,0.0,0,0.46,logistic_regression,1,0.532651
+PAIR_086,Q_009,DOC_165,Data preprocessing,test,0,held_out_test,0,0.215938,0,0.04,0,0.06,logistic_regression,0,0.215938
+PAIR_087,Q_009,DOC_153,Data preprocessing,test,0,held_out_test,0,0.182887,0,0.04,0,0.015,logistic_regression,0,0.182887
+PAIR_088,Q_009,DOC_145,Streamlit,test,0,held_out_test,0,0.266937,1,1.0,1,0.721,logistic_regression,0,0.266937
+PAIR_089,Q_009,DOC_030,Artificial intelligence,test,0,held_out_test,0,0.226701,0,0.04,0,0.04,logistic_regression,0,0.226701
+PAIR_090,Q_009,DOC_080,Haystack,test,0,held_out_test,1,0.649999,1,1.0,1,0.58,logistic_regression,1,0.649999
+PAIR_091,Q_010,DOC_047,Deep learning,train,1,in_sample_train,1,0.980393,1,0.9,1,0.985,logistic_regression,1,0.980393
+PAIR_092,Q_010,DOC_046,Deep learning,train,1,in_sample_train,1,0.956218,1,0.966102,1,0.95,logistic_regression,1,0.956218
+PAIR_093,Q_010,DOC_048,Deep learning,train,1,in_sample_train,1,0.977135,1,0.966102,1,0.975,logistic_regression,1,0.977135
+PAIR_094,Q_010,DOC_049,Deep learning,train,1,in_sample_train,1,0.721328,1,1.0,1,0.805,logistic_regression,1,0.721328
+PAIR_095,Q_010,DOC_061,Natural language processing,train,0,in_sample_train,0,0.200428,0,0.04,0,0.0,logistic_regression,0,0.200428
+PAIR_096,Q_010,DOC_067,Natural language processing,train,0,in_sample_train,0,0.186778,0,0.222222,0,0.03,logistic_regression,0,0.186778
+PAIR_097,Q_010,DOC_075,Natural language processing,train,0,in_sample_train,0,0.136801,0,0.222222,0,0.02,logistic_regression,0,0.136801
+PAIR_098,Q_010,DOC_011,Python programming,train,0,in_sample_train,0,0.179778,0,0.04,0,0.02,logistic_regression,0,0.179778
+PAIR_099,Q_010,DOC_076,Haystack,train,0,in_sample_train,0,0.252607,0,0.04,0,0.05,logistic_regression,0,0.252607
+PAIR_100,Q_010,DOC_126,FastAPI,train,0,in_sample_train,0,0.234538,0,0.04,0,0.035,logistic_regression,0,0.234538
+PAIR_101,Q_011,DOC_053,Deep learning,train,1,in_sample_train,1,0.984369,1,0.966102,1,0.935,logistic_regression,1,0.984369
+PAIR_102,Q_011,DOC_054,Deep learning,train,1,in_sample_train,1,0.969213,1,0.966102,1,0.94,logistic_regression,1,0.969213
+PAIR_103,Q_011,DOC_050,Deep learning,train,1,in_sample_train,1,0.837271,1,0.9,1,0.89,logistic_regression,1,0.837271
+PAIR_104,Q_011,DOC_052,Deep learning,train,1,in_sample_train,0,0.108299,0,0.222222,1,0.72,logistic_regression,0,0.108299
+PAIR_105,Q_011,DOC_085,Haystack,train,0,in_sample_train,0,0.379716,0,0.0,0,0.07,logistic_regression,0,0.379716
+PAIR_106,Q_011,DOC_086,Haystack,train,0,in_sample_train,1,0.60118,0,0.0,0,0.095,logistic_regression,1,0.60118
+PAIR_107,Q_011,DOC_079,Haystack,train,0,in_sample_train,0,0.114536,0,0.222222,0,0.035,logistic_regression,0,0.114536
+PAIR_108,Q_011,DOC_042,Machine learning,train,0,in_sample_train,0,0.172389,0,0.0,0,0.085,logistic_regression,0,0.172389
+PAIR_109,Q_011,DOC_107,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.11576,0,0.222222,0,0.055,logistic_regression,0,0.11576
+PAIR_110,Q_011,DOC_157,Data preprocessing,train,0,in_sample_train,0,0.18603,0,0.0,0,0.025,logistic_regression,0,0.18603
+PAIR_111,Q_012,DOC_055,Deep learning,train,1,in_sample_train,1,0.990804,1,0.966102,1,0.94,logistic_regression,1,0.990804
+PAIR_112,Q_012,DOC_058,Deep learning,train,1,in_sample_train,1,0.846943,1,0.9,1,0.82,logistic_regression,1,0.846943
+PAIR_113,Q_012,DOC_052,Deep learning,train,1,in_sample_train,0,0.475137,1,0.555556,1,0.775,logistic_regression,0,0.475137
+PAIR_114,Q_012,DOC_051,Deep learning,train,1,in_sample_train,0,0.148358,0,0.222222,1,0.685,logistic_regression,0,0.148358
+PAIR_115,Q_012,DOC_024,Artificial intelligence,train,0,in_sample_train,1,0.923594,1,0.72,0,0.285,logistic_regression,1,0.923594
+PAIR_116,Q_012,DOC_017,Artificial intelligence,train,0,in_sample_train,0,0.16874,0,0.04,0,0.1,logistic_regression,0,0.16874
+PAIR_117,Q_012,DOC_027,Artificial intelligence,train,0,in_sample_train,0,0.42975,0,0.12,0,0.157143,logistic_regression,0,0.42975
+PAIR_118,Q_012,DOC_103,Information retrieval,train,0,in_sample_train,0,0.497264,0,0.12,0,0.17,logistic_regression,0,0.497264
+PAIR_119,Q_012,DOC_138,Streamlit,train,0,in_sample_train,0,0.153814,0,0.04,0,0.008,logistic_regression,0,0.153814
+PAIR_120,Q_012,DOC_008,Python programming,train,0,in_sample_train,0,0.132212,0,0.04,0,0.025,logistic_regression,0,0.132212
+PAIR_121,Q_013,DOC_061,Natural language processing,test,1,held_out_test,1,0.991766,1,0.966102,1,0.81,logistic_regression,1,0.991766
+PAIR_122,Q_013,DOC_064,Natural language processing,test,1,held_out_test,1,0.913015,1,0.966102,1,0.89,logistic_regression,1,0.913015
+PAIR_123,Q_013,DOC_063,Natural language processing,test,1,held_out_test,0,0.181546,0,0.04,0,0.03,logistic_regression,0,0.181546
+PAIR_124,Q_013,DOC_062,Natural language processing,test,1,held_out_test,0,0.274443,0,0.04,0,0.06,logistic_regression,0,0.274443
+PAIR_125,Q_013,DOC_154,Data preprocessing,test,0,held_out_test,0,0.216664,0,0.0,0,0.09,logistic_regression,0,0.216664
+PAIR_126,Q_013,DOC_157,Data preprocessing,test,0,held_out_test,0,0.229787,0,0.222222,0,0.015,logistic_regression,0,0.229787
+PAIR_127,Q_013,DOC_155,Data preprocessing,test,0,held_out_test,0,0.298378,0,0.04,0,0.028,logistic_regression,0,0.298378
+PAIR_128,Q_013,DOC_119,Retrieval-Augmented Generation,test,0,held_out_test,0,0.190087,0,0.04,0,0.165,logistic_regression,0,0.190087
+PAIR_129,Q_013,DOC_169,Model evaluation,test,0,held_out_test,0,0.270006,0,0.04,0,0.07,logistic_regression,0,0.270006
+PAIR_130,Q_013,DOC_039,Machine learning,test,0,held_out_test,0,0.211531,0,0.04,0,0.015,logistic_regression,0,0.211531
+PAIR_131,Q_014,DOC_065,Natural language processing,test,1,held_out_test,1,0.997533,1,0.966102,1,0.91,logistic_regression,1,0.997533
+PAIR_132,Q_014,DOC_071,Natural language processing,test,1,held_out_test,1,0.978628,1,0.966102,1,0.82,logistic_regression,1,0.978628
+PAIR_133,Q_014,DOC_066,Natural language processing,test,1,held_out_test,1,0.960063,1,0.966102,1,0.965,logistic_regression,1,0.960063
+PAIR_134,Q_014,DOC_068,Natural language processing,test,1,held_out_test,1,0.573023,1,1.0,1,0.79,logistic_regression,1,0.573023
+PAIR_135,Q_014,DOC_091,Information retrieval,test,0,held_out_test,0,0.375593,1,0.580645,0,0.315838,logistic_regression,0,0.375593
+PAIR_136,Q_014,DOC_097,Information retrieval,test,0,held_out_test,1,0.761745,1,0.72,1,0.66,logistic_regression,1,0.761745
+PAIR_137,Q_014,DOC_092,Information retrieval,test,0,held_out_test,0,0.064546,0,0.222222,0,0.015,logistic_regression,0,0.064546
+PAIR_138,Q_014,DOC_165,Data preprocessing,test,0,held_out_test,1,0.609834,0,0.0,0,0.34,logistic_regression,1,0.609834
+PAIR_139,Q_014,DOC_020,Artificial intelligence,test,0,held_out_test,0,0.186653,0,0.04,0,0.105,logistic_regression,0,0.186653
+PAIR_140,Q_014,DOC_085,Haystack,test,0,held_out_test,0,0.489337,1,0.555556,0,0.27,logistic_regression,0,0.489337
+PAIR_141,Q_015,DOC_067,Natural language processing,train,1,in_sample_train,1,0.996007,1,1.0,1,0.99,logistic_regression,1,0.996007
+PAIR_142,Q_015,DOC_074,Natural language processing,train,1,in_sample_train,1,0.85987,1,1.0,1,0.97,logistic_regression,1,0.85987
+PAIR_143,Q_015,DOC_075,Natural language processing,train,1,in_sample_train,1,0.725981,1,1.0,1,0.89,logistic_regression,1,0.725981
+PAIR_144,Q_015,DOC_069,Natural language processing,train,1,in_sample_train,0,0.20205,0,0.222222,1,0.675,logistic_regression,0,0.20205
+PAIR_145,Q_015,DOC_053,Deep learning,train,0,in_sample_train,0,0.429209,1,0.555556,0,0.195,logistic_regression,0,0.429209
+PAIR_146,Q_015,DOC_047,Deep learning,train,0,in_sample_train,0,0.258098,1,0.580645,0,0.04,logistic_regression,0,0.258098
+PAIR_147,Q_015,DOC_056,Deep learning,train,0,in_sample_train,0,0.161707,0,0.04,0,0.0,logistic_regression,0,0.161707
+PAIR_148,Q_015,DOC_001,Python programming,train,0,in_sample_train,0,0.064123,0,0.04,0,0.03,logistic_regression,0,0.064123
+PAIR_149,Q_015,DOC_081,Haystack,train,0,in_sample_train,1,0.910139,1,0.72,0,0.255,logistic_regression,1,0.910139
+PAIR_150,Q_015,DOC_131,FastAPI,train,0,in_sample_train,0,0.175608,0,0.04,0,0.055,logistic_regression,0,0.175608
+PAIR_151,Q_016,DOC_076,Haystack,train,1,in_sample_train,1,0.797186,1,1.0,1,0.8,logistic_regression,1,0.797186
+PAIR_152,Q_016,DOC_078,Haystack,train,1,in_sample_train,1,0.564413,1,1.0,1,0.81,logistic_regression,1,0.564413
+PAIR_153,Q_016,DOC_079,Haystack,train,1,in_sample_train,1,0.815404,1,1.0,1,0.9,logistic_regression,1,0.815404
+PAIR_154,Q_016,DOC_080,Haystack,train,1,in_sample_train,1,0.962708,1,1.0,1,0.99,logistic_regression,1,0.962708
+PAIR_155,Q_016,DOC_091,Information retrieval,train,0,in_sample_train,0,0.458406,0,0.5,0,0.16,logistic_regression,0,0.458406
+PAIR_156,Q_016,DOC_092,Information retrieval,train,0,in_sample_train,0,0.08591,0,0.222222,0,0.015,logistic_regression,0,0.08591
+PAIR_157,Q_016,DOC_105,Information retrieval,train,0,in_sample_train,0,0.233668,0,0.0,0,0.04,logistic_regression,0,0.233668
+PAIR_158,Q_016,DOC_032,Machine learning,train,0,in_sample_train,0,0.258666,0,0.0,0,0.165,logistic_regression,0,0.258666
+PAIR_159,Q_016,DOC_112,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.224429,0,0.04,0,0.018,logistic_regression,0,0.224429
+PAIR_160,Q_016,DOC_162,Data preprocessing,train,0,in_sample_train,0,0.190671,0,0.04,0,0.0,logistic_regression,0,0.190671
+PAIR_161,Q_017,DOC_081,Haystack,test,1,held_out_test,1,0.561419,1,0.555556,0,0.37,logistic_regression,1,0.561419
+PAIR_162,Q_017,DOC_082,Haystack,test,1,held_out_test,1,0.847706,1,1.0,1,0.925,logistic_regression,1,0.847706
+PAIR_163,Q_017,DOC_087,Haystack,test,1,held_out_test,1,0.916788,1,1.0,1,0.92,logistic_regression,1,0.916788
+PAIR_164,Q_017,DOC_077,Haystack,test,1,held_out_test,0,0.433628,1,0.555556,0,0.275,logistic_regression,0,0.433628
+PAIR_165,Q_017,DOC_155,Data preprocessing,test,0,held_out_test,1,0.660279,0,0.12,0,0.42,logistic_regression,1,0.660279
+PAIR_166,Q_017,DOC_152,Data preprocessing,test,0,held_out_test,1,0.730436,1,0.555556,1,0.675,logistic_regression,1,0.730436
+PAIR_167,Q_017,DOC_160,Data preprocessing,test,0,held_out_test,0,0.498125,0,0.12,0,0.06,logistic_regression,0,0.498125
+PAIR_168,Q_017,DOC_063,Natural language processing,test,0,held_out_test,0,0.138858,0,0.04,0,0.05,logistic_regression,0,0.138858
+PAIR_169,Q_017,DOC_128,FastAPI,test,0,held_out_test,1,0.651815,0,0.12,0,0.415,logistic_regression,1,0.651815
+PAIR_170,Q_017,DOC_013,Python programming,test,0,held_out_test,0,0.421817,1,0.555556,1,0.535,logistic_regression,0,0.421817
+PAIR_171,Q_018,DOC_085,Haystack,train,1,in_sample_train,1,0.942323,1,0.72,1,0.94,logistic_regression,1,0.942323
+PAIR_172,Q_018,DOC_083,Haystack,train,1,in_sample_train,1,0.960219,1,0.966102,1,0.955,logistic_regression,1,0.960219
+PAIR_173,Q_018,DOC_086,Haystack,train,1,in_sample_train,1,0.938439,1,1.0,1,0.95,logistic_regression,1,0.938439
+PAIR_174,Q_018,DOC_089,Haystack,train,1,in_sample_train,1,0.729782,1,0.555556,1,0.835,logistic_regression,1,0.729782
+PAIR_175,Q_018,DOC_113,Retrieval-Augmented Generation,train,0,in_sample_train,1,0.525065,1,0.555556,0,0.19,logistic_regression,1,0.525065
+PAIR_176,Q_018,DOC_115,Retrieval-Augmented Generation,train,0,in_sample_train,1,0.582995,1,0.555556,0,0.215,logistic_regression,1,0.582995
+PAIR_177,Q_018,DOC_107,Retrieval-Augmented Generation,train,0,in_sample_train,1,0.505537,1,0.555556,0,0.145,logistic_regression,1,0.505537
+PAIR_178,Q_018,DOC_124,FastAPI,train,0,in_sample_train,0,0.301472,1,0.580645,0,0.23,logistic_regression,0,0.301472
+PAIR_179,Q_018,DOC_174,Model evaluation,train,0,in_sample_train,0,0.061189,0,0.222222,0,0.005,logistic_regression,0,0.061189
+PAIR_180,Q_018,DOC_044,Machine learning,train,0,in_sample_train,0,0.167669,0,0.04,0,0.035,logistic_regression,0,0.167669
+PAIR_181,Q_019,DOC_091,Information retrieval,train,1,in_sample_train,1,0.706003,1,0.72,1,0.895,logistic_regression,1,0.706003
+PAIR_182,Q_019,DOC_092,Information retrieval,train,1,in_sample_train,1,0.846335,1,0.966102,1,0.905,logistic_regression,1,0.846335
+PAIR_183,Q_019,DOC_103,Information retrieval,train,1,in_sample_train,1,0.781315,1,1.0,1,0.95,logistic_regression,1,0.781315
+PAIR_184,Q_019,DOC_105,Information retrieval,train,1,in_sample_train,1,0.696596,1,0.72,1,0.875,logistic_regression,1,0.696596
+PAIR_185,Q_019,DOC_079,Haystack,train,0,in_sample_train,1,0.604789,1,0.555556,0,0.275,logistic_regression,1,0.604789
+PAIR_186,Q_019,DOC_078,Haystack,train,0,in_sample_train,0,0.118144,0,0.04,0,0.025,logistic_regression,0,0.118144
+PAIR_187,Q_019,DOC_084,Haystack,train,0,in_sample_train,0,0.15597,0,0.04,0,0.045,logistic_regression,0,0.15597
+PAIR_188,Q_019,DOC_155,Data preprocessing,train,0,in_sample_train,0,0.432983,0,0.12,0,0.083,logistic_regression,0,0.432983
+PAIR_189,Q_019,DOC_025,Artificial intelligence,train,0,in_sample_train,0,0.105603,0,0.04,0,0.005,logistic_regression,0,0.105603
+PAIR_190,Q_019,DOC_075,Natural language processing,train,0,in_sample_train,1,0.53609,0,0.12,0,0.265,logistic_regression,1,0.53609
+PAIR_191,Q_020,DOC_093,Information retrieval,train,1,in_sample_train,1,0.904879,1,0.966102,1,0.855,logistic_regression,1,0.904879
+PAIR_192,Q_020,DOC_094,Information retrieval,train,1,in_sample_train,0,0.449416,1,0.555556,1,0.678,logistic_regression,0,0.449416
+PAIR_193,Q_020,DOC_095,Information retrieval,train,1,in_sample_train,1,0.503157,1,0.580645,1,0.593,logistic_regression,1,0.503157
+PAIR_194,Q_020,DOC_104,Information retrieval,train,1,in_sample_train,0,0.193342,0,0.04,1,0.61,logistic_regression,0,0.193342
+PAIR_195,Q_020,DOC_168,Model evaluation,train,0,in_sample_train,1,0.557486,1,0.580645,0,0.149114,logistic_regression,1,0.557486
+PAIR_196,Q_020,DOC_177,Model evaluation,train,0,in_sample_train,1,0.972852,1,0.966102,0,0.315,logistic_regression,1,0.972852
+PAIR_197,Q_020,DOC_169,Model evaluation,train,0,in_sample_train,1,0.500083,1,0.580645,0,0.17,logistic_regression,1,0.500083
+PAIR_198,Q_020,DOC_006,Python programming,train,0,in_sample_train,0,0.161578,0,0.04,0,0.0,logistic_regression,0,0.161578
+PAIR_199,Q_020,DOC_056,Deep learning,train,0,in_sample_train,0,0.161707,0,0.04,0,0.0,logistic_regression,0,0.161707
+PAIR_200,Q_020,DOC_106,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.130279,0,0.04,0,0.0,logistic_regression,0,0.130279
+PAIR_201,Q_021,DOC_097,Information retrieval,train,1,in_sample_train,1,0.997299,1,0.966102,1,0.985,logistic_regression,1,0.997299
+PAIR_202,Q_021,DOC_100,Information retrieval,train,1,in_sample_train,1,0.876262,1,1.0,1,0.99,logistic_regression,1,0.876262
+PAIR_203,Q_021,DOC_096,Information retrieval,train,1,in_sample_train,0,0.149118,0,0.222222,1,0.765,logistic_regression,0,0.149118
+PAIR_204,Q_021,DOC_102,Information retrieval,train,1,in_sample_train,0,0.195452,1,1.0,1,0.67,logistic_regression,0,0.195452
+PAIR_205,Q_021,DOC_158,Data preprocessing,train,0,in_sample_train,0,0.358142,0,0.0,0,0.17,logistic_regression,0,0.358142
+PAIR_206,Q_021,DOC_159,Data preprocessing,train,0,in_sample_train,0,0.383842,1,0.555556,0,0.075,logistic_regression,0,0.383842
+PAIR_207,Q_021,DOC_163,Data preprocessing,train,0,in_sample_train,0,0.182852,1,0.580645,0,0.105,logistic_regression,0,0.182852
+PAIR_208,Q_021,DOC_037,Machine learning,train,0,in_sample_train,0,0.09137,0,0.04,0,0.0,logistic_regression,0,0.09137
+PAIR_209,Q_021,DOC_087,Haystack,train,0,in_sample_train,0,0.077684,0,0.222222,0,0.03,logistic_regression,0,0.077684
+PAIR_210,Q_021,DOC_137,Streamlit,train,0,in_sample_train,0,0.172172,0,0.04,0,0.04,logistic_regression,0,0.172172
+PAIR_211,Q_022,DOC_106,Retrieval-Augmented Generation,test,1,held_out_test,0,0.310702,1,0.580645,0,0.335,logistic_regression,0,0.310702
+PAIR_212,Q_022,DOC_107,Retrieval-Augmented Generation,test,1,held_out_test,1,0.925752,1,0.72,1,0.735,logistic_regression,1,0.925752
+PAIR_213,Q_022,DOC_108,Retrieval-Augmented Generation,test,1,held_out_test,1,0.977497,1,0.966102,1,0.97,logistic_regression,1,0.977497
+PAIR_214,Q_022,DOC_110,Retrieval-Augmented Generation,test,1,held_out_test,1,0.601662,1,0.72,0,0.43,logistic_regression,1,0.601662
+PAIR_215,Q_022,DOC_081,Haystack,test,0,held_out_test,1,0.702301,1,0.72,0,0.385,logistic_regression,1,0.702301
+PAIR_216,Q_022,DOC_076,Haystack,test,0,held_out_test,0,0.219657,1,0.580645,0,0.305,logistic_regression,0,0.219657
+PAIR_217,Q_022,DOC_084,Haystack,test,0,held_out_test,0,0.15597,0,0.04,0,0.045,logistic_regression,0,0.15597
+PAIR_218,Q_022,DOC_068,Natural language processing,test,0,held_out_test,0,0.106406,0,0.04,0,0.30375,logistic_regression,0,0.106406
+PAIR_219,Q_022,DOC_148,Streamlit,test,0,held_out_test,0,0.144068,0,0.04,0,0.01,logistic_regression,0,0.144068
+PAIR_220,Q_022,DOC_003,Python programming,test,0,held_out_test,0,0.103502,0,0.04,0,0.01,logistic_regression,0,0.103502
+PAIR_221,Q_023,DOC_112,Retrieval-Augmented Generation,train,1,in_sample_train,1,0.975127,1,1.0,1,1.0,logistic_regression,1,0.975127
+PAIR_222,Q_023,DOC_111,Retrieval-Augmented Generation,train,1,in_sample_train,1,0.927022,1,1.0,1,0.96,logistic_regression,1,0.927022
+PAIR_223,Q_023,DOC_119,Retrieval-Augmented Generation,train,1,in_sample_train,0,0.420989,1,0.555556,1,0.64,logistic_regression,0,0.420989
+PAIR_224,Q_023,DOC_109,Retrieval-Augmented Generation,train,1,in_sample_train,0,0.448225,1,0.555556,1,0.655,logistic_regression,0,0.448225
+PAIR_225,Q_023,DOC_175,Model evaluation,train,0,in_sample_train,0,0.26321,0,0.04,0,0.125,logistic_regression,0,0.26321
+PAIR_226,Q_023,DOC_180,Model evaluation,train,0,in_sample_train,0,0.151117,0,0.04,0,0.02375,logistic_regression,0,0.151117
+PAIR_227,Q_023,DOC_173,Model evaluation,train,0,in_sample_train,0,0.179289,0,0.04,0,0.005,logistic_regression,0,0.179289
+PAIR_228,Q_023,DOC_099,Information retrieval,train,0,in_sample_train,0,0.242376,0,0.04,0,0.075,logistic_regression,0,0.242376
+PAIR_229,Q_023,DOC_164,Data preprocessing,train,0,in_sample_train,0,0.180989,0,0.04,0,0.0,logistic_regression,0,0.180989
+PAIR_230,Q_023,DOC_034,Machine learning,train,0,in_sample_train,0,0.283176,0,0.04,0,0.225,logistic_regression,0,0.283176
+PAIR_231,Q_024,DOC_113,Retrieval-Augmented Generation,train,1,in_sample_train,1,0.798085,1,1.0,1,0.95,logistic_regression,1,0.798085
+PAIR_232,Q_024,DOC_114,Retrieval-Augmented Generation,train,1,in_sample_train,1,0.853407,1,1.0,1,0.985,logistic_regression,1,0.853407
+PAIR_233,Q_024,DOC_117,Retrieval-Augmented Generation,train,1,in_sample_train,1,0.95057,1,1.0,1,0.955,logistic_regression,1,0.95057
+PAIR_234,Q_024,DOC_115,Retrieval-Augmented Generation,train,1,in_sample_train,0,0.461874,1,0.555556,1,0.665,logistic_regression,0,0.461874
+PAIR_235,Q_024,DOC_096,Information retrieval,train,0,in_sample_train,1,0.68756,0,0.12,0,0.29,logistic_regression,1,0.68756
+PAIR_236,Q_024,DOC_097,Information retrieval,train,0,in_sample_train,0,0.286806,1,0.555556,0,0.09,logistic_regression,0,0.286806
+PAIR_237,Q_024,DOC_103,Information retrieval,train,0,in_sample_train,0,0.152401,0,0.04,0,0.04,logistic_regression,0,0.152401
+PAIR_238,Q_024,DOC_160,Data preprocessing,train,0,in_sample_train,0,0.390725,0,0.12,0,0.025,logistic_regression,0,0.390725
+PAIR_239,Q_024,DOC_030,Artificial intelligence,train,0,in_sample_train,0,0.135292,0,0.04,0,0.03,logistic_regression,0,0.135292
+PAIR_240,Q_024,DOC_065,Natural language processing,train,0,in_sample_train,0,0.139486,0,0.04,0,0.025,logistic_regression,0,0.139486
+PAIR_241,Q_025,DOC_121,FastAPI,train,1,in_sample_train,1,0.988202,1,0.966102,1,0.935,logistic_regression,1,0.988202
+PAIR_242,Q_025,DOC_122,FastAPI,train,1,in_sample_train,1,0.829025,1,1.0,1,0.995,logistic_regression,1,0.829025
+PAIR_243,Q_025,DOC_123,FastAPI,train,1,in_sample_train,1,0.895722,1,1.0,1,0.995,logistic_regression,1,0.895722
+PAIR_244,Q_025,DOC_135,FastAPI,train,1,in_sample_train,1,0.96515,1,1.0,1,0.99,logistic_regression,1,0.96515
+PAIR_245,Q_025,DOC_002,Python programming,train,0,in_sample_train,1,0.620757,1,0.72,0,0.325,logistic_regression,1,0.620757
+PAIR_246,Q_025,DOC_009,Python programming,train,0,in_sample_train,0,0.254675,1,0.580645,0,0.16,logistic_regression,0,0.254675
+PAIR_247,Q_025,DOC_012,Python programming,train,0,in_sample_train,0,0.140538,0,0.04,0,0.015,logistic_regression,0,0.140538
+PAIR_248,Q_025,DOC_026,Artificial intelligence,train,0,in_sample_train,0,0.186411,0,0.04,0,0.016114,logistic_regression,0,0.186411
+PAIR_249,Q_025,DOC_061,Natural language processing,train,0,in_sample_train,0,0.154219,0,0.04,0,0.0,logistic_regression,0,0.154219
+PAIR_250,Q_025,DOC_111,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.240288,0,0.0,0,0.051,logistic_regression,0,0.240288
+PAIR_251,Q_026,DOC_124,FastAPI,train,1,in_sample_train,1,0.941141,1,0.966102,1,0.84,logistic_regression,1,0.941141
+PAIR_252,Q_026,DOC_126,FastAPI,train,1,in_sample_train,1,0.965061,1,1.0,1,0.985,logistic_regression,1,0.965061
+PAIR_253,Q_026,DOC_128,FastAPI,train,1,in_sample_train,1,0.925175,1,1.0,1,0.92,logistic_regression,1,0.925175
+PAIR_254,Q_026,DOC_125,FastAPI,train,1,in_sample_train,0,0.234792,1,0.580645,0,0.47203,logistic_regression,0,0.234792
+PAIR_255,Q_026,DOC_146,Streamlit,train,0,in_sample_train,0,0.445793,1,0.555556,0,0.16,logistic_regression,0,0.445793
+PAIR_256,Q_026,DOC_141,Streamlit,train,0,in_sample_train,0,0.469481,1,0.555556,0,0.2,logistic_regression,0,0.469481
+PAIR_257,Q_026,DOC_137,Streamlit,train,0,in_sample_train,0,0.222516,0,0.04,0,0.025,logistic_regression,0,0.222516
+PAIR_258,Q_026,DOC_042,Machine learning,train,0,in_sample_train,0,0.163593,0,0.222222,0,0.11,logistic_regression,0,0.163593
+PAIR_259,Q_026,DOC_077,Haystack,train,0,in_sample_train,0,0.193406,0,0.04,0,0.05,logistic_regression,0,0.193406
+PAIR_260,Q_026,DOC_157,Data preprocessing,train,0,in_sample_train,0,0.178119,0,0.222222,0,0.03,logistic_regression,0,0.178119
+PAIR_261,Q_027,DOC_129,FastAPI,test,1,held_out_test,1,0.99712,1,1.0,1,0.99,logistic_regression,1,0.99712
+PAIR_262,Q_027,DOC_130,FastAPI,test,1,held_out_test,0,0.3052,1,0.555556,0,0.487143,logistic_regression,0,0.3052
+PAIR_263,Q_027,DOC_134,FastAPI,test,1,held_out_test,1,0.772621,1,1.0,1,0.55,logistic_regression,1,0.772621
+PAIR_264,Q_027,DOC_131,FastAPI,test,1,held_out_test,1,0.745876,1,0.555556,1,0.735,logistic_regression,1,0.745876
+PAIR_265,Q_027,DOC_015,Python programming,test,0,held_out_test,1,0.75272,0,0.12,0,0.485,logistic_regression,1,0.75272
+PAIR_266,Q_027,DOC_007,Python programming,test,0,held_out_test,0,0.375026,1,0.580645,1,0.705,logistic_regression,0,0.375026
+PAIR_267,Q_027,DOC_014,Python programming,test,0,held_out_test,0,0.116044,0,0.222222,0,0.295,logistic_regression,0,0.116044
+PAIR_268,Q_027,DOC_088,Haystack,test,0,held_out_test,0,0.35917,1,0.555556,0,0.207143,logistic_regression,0,0.35917
+PAIR_269,Q_027,DOC_138,Streamlit,test,0,held_out_test,0,0.153814,0,0.04,0,0.008,logistic_regression,0,0.153814
+PAIR_270,Q_027,DOC_023,Artificial intelligence,test,0,held_out_test,0,0.188575,0,0.04,0,0.04,logistic_regression,0,0.188575
+PAIR_271,Q_028,DOC_136,Streamlit,train,1,in_sample_train,0,0.408237,1,0.6,1,0.743,logistic_regression,0,0.408237
+PAIR_272,Q_028,DOC_137,Streamlit,train,1,in_sample_train,1,0.987169,1,1.0,1,0.995,logistic_regression,1,0.987169
+PAIR_273,Q_028,DOC_138,Streamlit,train,1,in_sample_train,1,0.962083,1,0.966102,1,0.965,logistic_regression,1,0.962083
+PAIR_274,Q_028,DOC_143,Streamlit,train,1,in_sample_train,1,0.546705,1,1.0,1,0.825,logistic_regression,1,0.546705
+PAIR_275,Q_028,DOC_124,FastAPI,train,0,in_sample_train,0,0.157232,0,0.04,0,0.03,logistic_regression,0,0.157232
+PAIR_276,Q_028,DOC_121,FastAPI,train,0,in_sample_train,0,0.464564,0,0.5,0,0.275,logistic_regression,0,0.464564
+PAIR_277,Q_028,DOC_125,FastAPI,train,0,in_sample_train,0,0.297612,0,0.0,0,0.12458,logistic_regression,0,0.297612
+PAIR_278,Q_028,DOC_104,Information retrieval,train,0,in_sample_train,0,0.248237,0,0.04,0,0.165,logistic_regression,0,0.248237
+PAIR_279,Q_028,DOC_169,Model evaluation,train,0,in_sample_train,0,0.270006,0,0.04,0,0.07,logistic_regression,0,0.270006
+PAIR_280,Q_028,DOC_039,Machine learning,train,0,in_sample_train,0,0.211531,0,0.04,0,0.015,logistic_regression,0,0.211531
+PAIR_281,Q_029,DOC_139,Streamlit,train,1,in_sample_train,1,0.96032,1,0.966102,1,0.89,logistic_regression,1,0.96032
+PAIR_282,Q_029,DOC_140,Streamlit,train,1,in_sample_train,1,0.740673,1,1.0,1,0.935,logistic_regression,1,0.740673
+PAIR_283,Q_029,DOC_148,Streamlit,train,1,in_sample_train,1,0.687725,1,1.0,1,0.94,logistic_regression,1,0.687725
+PAIR_284,Q_029,DOC_145,Streamlit,train,1,in_sample_train,0,0.266937,1,1.0,1,0.721,logistic_regression,0,0.266937
+PAIR_285,Q_029,DOC_162,Data preprocessing,train,0,in_sample_train,0,0.190671,0,0.04,0,0.0,logistic_regression,0,0.190671
+PAIR_286,Q_029,DOC_163,Data preprocessing,train,0,in_sample_train,0,0.298369,0,0.0,0,0.065,logistic_regression,0,0.298369
+PAIR_287,Q_029,DOC_156,Data preprocessing,train,0,in_sample_train,0,0.246152,0,0.04,0,0.03,logistic_regression,0,0.246152
+PAIR_288,Q_029,DOC_135,FastAPI,train,0,in_sample_train,0,0.252478,0,0.04,0,0.04,logistic_regression,0,0.252478
+PAIR_289,Q_029,DOC_020,Artificial intelligence,train,0,in_sample_train,0,0.239889,0,0.04,0,0.075,logistic_regression,0,0.239889
+PAIR_290,Q_029,DOC_070,Natural language processing,train,0,in_sample_train,0,0.303884,0,0.0,0,0.12,logistic_regression,0,0.303884
+PAIR_291,Q_030,DOC_144,Streamlit,train,1,in_sample_train,1,0.993207,1,0.966102,1,0.995,logistic_regression,1,0.993207
+PAIR_292,Q_030,DOC_149,Streamlit,train,1,in_sample_train,1,0.845849,1,1.0,1,0.985,logistic_regression,1,0.845849
+PAIR_293,Q_030,DOC_142,Streamlit,train,1,in_sample_train,0,0.16455,0,0.04,1,0.595,logistic_regression,0,0.16455
+PAIR_294,Q_030,DOC_141,Streamlit,train,1,in_sample_train,1,0.954302,1,1.0,1,0.985,logistic_regression,1,0.954302
+PAIR_295,Q_030,DOC_006,Python programming,train,0,in_sample_train,0,0.161578,0,0.04,0,0.0,logistic_regression,0,0.161578
+PAIR_296,Q_030,DOC_013,Python programming,train,0,in_sample_train,1,0.522473,1,0.555556,0,0.275,logistic_regression,1,0.522473
+PAIR_297,Q_030,DOC_015,Python programming,train,0,in_sample_train,1,0.586956,0,0.12,0,0.145,logistic_regression,1,0.586956
+PAIR_298,Q_030,DOC_016,Artificial intelligence,train,0,in_sample_train,0,0.167299,0,0.04,0,0.005,logistic_regression,0,0.167299
+PAIR_299,Q_030,DOC_066,Natural language processing,train,0,in_sample_train,0,0.168057,0,0.04,0,0.04,logistic_regression,0,0.168057
+PAIR_300,Q_030,DOC_116,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.159696,0,0.222222,0,0.13,logistic_regression,0,0.159696
+PAIR_301,Q_031,DOC_151,Data preprocessing,test,1,held_out_test,1,0.950326,1,0.9,1,0.635,logistic_regression,1,0.950326
+PAIR_302,Q_031,DOC_152,Data preprocessing,test,1,held_out_test,1,0.832113,1,1.0,1,0.945,logistic_regression,1,0.832113
+PAIR_303,Q_031,DOC_153,Data preprocessing,test,1,held_out_test,1,0.962184,1,0.966102,1,0.825,logistic_regression,1,0.962184
+PAIR_304,Q_031,DOC_155,Data preprocessing,test,1,held_out_test,1,0.624998,0,0.12,0,0.385,logistic_regression,1,0.624998
+PAIR_305,Q_031,DOC_040,Machine learning,test,0,held_out_test,0,0.168962,0,0.04,0,0.0,logistic_regression,0,0.168962
+PAIR_306,Q_031,DOC_043,Machine learning,test,0,held_out_test,1,0.922884,1,1.0,1,0.875,logistic_regression,1,0.922884
+PAIR_307,Q_031,DOC_039,Machine learning,test,0,held_out_test,0,0.163323,0,0.04,0,0.025,logistic_regression,0,0.163323
+PAIR_308,Q_031,DOC_047,Deep learning,test,0,held_out_test,0,0.258098,1,0.580645,0,0.04,logistic_regression,0,0.258098
+PAIR_309,Q_031,DOC_097,Information retrieval,test,0,held_out_test,0,0.155014,0,0.04,0,0.045,logistic_regression,0,0.155014
+PAIR_310,Q_031,DOC_147,Streamlit,test,0,held_out_test,0,0.257235,0,0.0,0,0.2,logistic_regression,0,0.257235
+PAIR_311,Q_032,DOC_156,Data preprocessing,test,1,held_out_test,1,0.996994,1,0.966102,1,0.82,logistic_regression,1,0.996994
+PAIR_312,Q_032,DOC_157,Data preprocessing,test,1,held_out_test,1,0.971388,1,0.966102,1,0.975,logistic_regression,1,0.971388
+PAIR_313,Q_032,DOC_162,Data preprocessing,test,1,held_out_test,1,0.720964,1,0.72,1,0.83,logistic_regression,1,0.720964
+PAIR_314,Q_032,DOC_163,Data preprocessing,test,1,held_out_test,0,0.182852,1,0.580645,0,0.105,logistic_regression,0,0.182852
+PAIR_315,Q_032,DOC_071,Natural language processing,test,0,held_out_test,1,0.801911,1,0.72,1,0.815,logistic_regression,1,0.801911
+PAIR_316,Q_032,DOC_065,Natural language processing,test,0,held_out_test,0,0.379004,1,0.555556,0,0.295,logistic_regression,0,0.379004
+PAIR_317,Q_032,DOC_068,Natural language processing,test,0,held_out_test,0,0.311058,1,0.555556,0,0.473,logistic_regression,0,0.311058
+PAIR_318,Q_032,DOC_078,Haystack,test,0,held_out_test,0,0.118144,0,0.04,0,0.025,logistic_regression,0,0.118144
+PAIR_319,Q_032,DOC_128,FastAPI,test,0,held_out_test,0,0.185261,1,1.0,0,0.32,logistic_regression,0,0.185261
+PAIR_320,Q_032,DOC_013,Python programming,test,0,held_out_test,0,0.348629,1,0.555556,0,0.475,logistic_regression,0,0.348629
+PAIR_321,Q_033,DOC_158,Data preprocessing,train,1,in_sample_train,1,0.613419,1,0.72,1,0.88,logistic_regression,1,0.613419
+PAIR_322,Q_033,DOC_159,Data preprocessing,train,1,in_sample_train,1,0.708825,1,0.72,1,0.945,logistic_regression,1,0.708825
+PAIR_323,Q_033,DOC_161,Data preprocessing,train,1,in_sample_train,1,0.65491,1,1.0,1,0.77,logistic_regression,1,0.65491
+PAIR_324,Q_033,DOC_165,Data preprocessing,train,1,in_sample_train,1,0.649714,1,0.72,1,0.835,logistic_regression,1,0.649714
+PAIR_325,Q_033,DOC_043,Machine learning,train,0,in_sample_train,1,0.694183,0,0.5,0,0.225,logistic_regression,1,0.694183
+PAIR_326,Q_033,DOC_036,Machine learning,train,0,in_sample_train,0,0.279757,0,0.222222,0,0.07,logistic_regression,0,0.279757
+PAIR_327,Q_033,DOC_040,Machine learning,train,0,in_sample_train,1,0.654488,0,0.0,0,0.27,logistic_regression,1,0.654488
+PAIR_328,Q_033,DOC_109,Retrieval-Augmented Generation,train,0,in_sample_train,0,0.229874,0,0.04,0,0.02,logistic_regression,0,0.229874
+PAIR_329,Q_033,DOC_174,Model evaluation,train,0,in_sample_train,0,0.128269,0,0.0,0,0.045,logistic_regression,0,0.128269
+PAIR_330,Q_033,DOC_059,Deep learning,train,0,in_sample_train,0,0.229076,0,0.04,0,0.0,logistic_regression,0,0.229076
+PAIR_331,Q_034,DOC_166,Model evaluation,train,1,in_sample_train,1,0.993121,1,1.0,1,0.99,logistic_regression,1,0.993121
+PAIR_332,Q_034,DOC_167,Model evaluation,train,1,in_sample_train,1,0.919491,1,0.9,1,0.92,logistic_regression,1,0.919491
+PAIR_333,Q_034,DOC_168,Model evaluation,train,1,in_sample_train,1,0.946272,1,1.0,1,0.955,logistic_regression,1,0.946272
+PAIR_334,Q_034,DOC_169,Model evaluation,train,1,in_sample_train,1,0.782358,1,1.0,1,0.865,logistic_regression,1,0.782358
+PAIR_335,Q_034,DOC_039,Machine learning,train,0,in_sample_train,1,0.774883,1,0.72,0,0.27,logistic_regression,1,0.774883
+PAIR_336,Q_034,DOC_033,Machine learning,train,0,in_sample_train,0,0.168741,0,0.04,0,0.02,logistic_regression,0,0.168741
+PAIR_337,Q_034,DOC_041,Machine learning,train,0,in_sample_train,0,0.157232,0,0.04,0,0.015,logistic_regression,0,0.157232
+PAIR_338,Q_034,DOC_140,Streamlit,train,0,in_sample_train,0,0.051756,0,0.222222,0,0.065,logistic_regression,0,0.051756
+PAIR_339,Q_034,DOC_025,Artificial intelligence,train,0,in_sample_train,0,0.105603,0,0.04,0,0.005,logistic_regression,0,0.105603
+PAIR_340,Q_034,DOC_090,Haystack,train,0,in_sample_train,0,0.238129,1,0.580645,0,0.095,logistic_regression,0,0.238129
+PAIR_341,Q_035,DOC_170,Model evaluation,train,1,in_sample_train,1,0.684412,1,1.0,1,0.92,logistic_regression,1,0.684412
+PAIR_342,Q_035,DOC_171,Model evaluation,train,1,in_sample_train,1,0.99884,1,1.0,1,0.99,logistic_regression,1,0.99884
+PAIR_343,Q_035,DOC_172,Model evaluation,train,1,in_sample_train,1,0.533823,1,0.555556,1,0.855,logistic_regression,1,0.533823
+PAIR_344,Q_035,DOC_178,Model evaluation,train,1,in_sample_train,0,0.214382,1,0.580645,1,0.61,logistic_regression,0,0.214382
+PAIR_345,Q_035,DOC_165,Data preprocessing,train,0,in_sample_train,1,0.743304,0,0.0,0,0.235,logistic_regression,1,0.743304
+PAIR_346,Q_035,DOC_160,Data preprocessing,train,0,in_sample_train,0,0.217577,0,0.04,0,0.03,logistic_regression,0,0.217577
+PAIR_347,Q_035,DOC_151,Data preprocessing,train,0,in_sample_train,0,0.18824,0,0.04,0,0.04,logistic_regression,0,0.18824
+PAIR_348,Q_035,DOC_006,Python programming,train,0,in_sample_train,0,0.161578,0,0.04,0,0.0,logistic_regression,0,0.161578
+PAIR_349,Q_035,DOC_056,Deep learning,train,0,in_sample_train,0,0.161707,0,0.04,0,0.0,logistic_regression,0,0.161707
+PAIR_350,Q_035,DOC_091,Information retrieval,train,0,in_sample_train,0,0.149395,0,0.222222,0,0.027552,logistic_regression,0,0.149395
+PAIR_351,Q_036,DOC_175,Model evaluation,test,1,held_out_test,1,0.906555,1,1.0,1,0.95,logistic_regression,1,0.906555
+PAIR_352,Q_036,DOC_176,Model evaluation,test,1,held_out_test,1,0.920271,1,1.0,1,0.925,logistic_regression,1,0.920271
+PAIR_353,Q_036,DOC_179,Model evaluation,test,1,held_out_test,1,0.912907,1,0.9,1,0.855,logistic_regression,1,0.912907
+PAIR_354,Q_036,DOC_173,Model evaluation,test,1,held_out_test,0,0.179289,0,0.04,0,0.005,logistic_regression,0,0.179289
+PAIR_355,Q_036,DOC_021,Artificial intelligence,test,0,held_out_test,0,0.130561,0,0.04,0,0.0,logistic_regression,0,0.130561
+PAIR_356,Q_036,DOC_023,Artificial intelligence,test,0,held_out_test,0,0.475991,0,0.12,0,0.495,logistic_regression,0,0.475991
+PAIR_357,Q_036,DOC_028,Artificial intelligence,test,0,held_out_test,0,0.205627,0,0.04,0,0.07,logistic_regression,0,0.205627
+PAIR_358,Q_036,DOC_052,Deep learning,test,0,held_out_test,0,0.45027,1,0.555556,1,0.67,logistic_regression,0,0.45027
+PAIR_359,Q_036,DOC_102,Information retrieval,test,0,held_out_test,0,0.250839,1,1.0,1,0.555,logistic_regression,0,0.250839
+PAIR_360,Q_036,DOC_137,Streamlit,test,0,held_out_test,0,0.222516,0,0.04,0,0.025,logistic_regression,0,0.222516

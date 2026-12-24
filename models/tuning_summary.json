@@ -1,0 +1,79 @@
+{
+  "search_method": "RandomizedSearchCV",
+  "n_iter": 20,
+  "cv_strategy": "StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)",
+  "primary_scoring": "f1",
+  "random_state": 42,
+  "training_duration_seconds": 2.826,
+  "n_candidates_evaluated": 20,
+  "best_params": {
+    "model__solver": "saga",
+    "model__penalty": "l1",
+    "model__class_weight": {
+      "0": 1.0,
+      "1": 2.0
+    },
+    "model__C": 0.05
+  },
+  "best_cv_f1": 0.753108,
+  "baseline_cv": {
+    "f1_mean": 0.726125,
+    "f1_std": 0.089277,
+    "roc_auc_mean": 0.851593,
+    "roc_auc_std": 0.082911,
+    "accuracy_mean": 0.778667,
+    "accuracy_std": 0.081038
+  },
+  "tuned_cv": {
+    "f1_mean": 0.753108,
+    "f1_std": 0.069522,
+    "roc_auc_mean": 0.871829,
+    "roc_auc_std": 0.067435,
+    "accuracy_mean": 0.782,
+    "accuracy_std": 0.065848,
+    "precision_mean": 0.702377,
+    "precision_std": 0.101798,
+    "recall_mean": 0.825,
+    "recall_std": 0.09369
+  },
+  "baseline_holdout": {
+    "accuracy": 0.8,
+    "precision": 0.725,
+    "recall": 0.8055555555555556,
+    "f1": 0.7631578947368421,
+    "roc_auc": 0.8641975308641976,
+    "confusion_matrix": [
+      [
+        43,
+        11
+      ],
+      [
+        7,
+        29
+      ]
+    ],
+    "classification_report": "                precision    recall  f1-score   support\n\nirrelevant (0)       0.86      0.80      0.83        54\n  relevant (1)       0.72      0.81      0.76        36\n\n      accuracy                           0.80        90\n     macro avg       0.79      0.80      0.80        90\n  weighted avg       0.81      0.80      0.80        90\n"
+  },
+  "tuned_holdout": {
+    "accuracy": 0.7333333333333333,
+    "precision": 0.62,
+    "recall": 0.8611111111111112,
+    "f1": 0.7209302325581395,
+    "roc_auc": 0.8806584362139916,
+    "confusion_matrix": [
+      [
+        35,
+        19
+      ],
+      [
+        5,
+        31
+      ]
+    ],
+    "classification_report": "                precision    recall  f1-score   support\n\nirrelevant (0)       0.88      0.65      0.74        54\n  relevant (1)       0.62      0.86      0.72        36\n\n      accuracy                           0.73        90\n     macro avg       0.75      0.75      0.73        90\n  weighted avg       0.77      0.73      0.74        90\n"
+  },
+  "cv_f1_delta_pp": 2.7,
+  "cv_roc_auc_delta_pp": 2.02,
+  "recommended_for_phase6": "tuned_model.pkl",
+  "recommendation_rationale": "Tuned Logistic Regression improved train-only grouped CV F1 by +2.70 pp with CV ROC-AUC delta +2.02 pp."
+}

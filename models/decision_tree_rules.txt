@@ -1,0 +1,46 @@
+|--- query_doc_jaccard <= 0.0320
+|   |--- bm25_score <= 0.1056
+|   |   |--- word_count <= 48.5000
+|   |   |   |--- query_doc_jaccard <= 0.0198
+|   |   |   |   |--- class: 1
+|   |   |   |--- query_doc_jaccard >  0.0198
+|   |   |   |   |--- class: 0
+|   |   |--- word_count >  48.5000
+|   |   |   |--- bm25_score <= 0.0684
+|   |   |   |   |--- class: 0
+|   |   |   |--- bm25_score >  0.0684
+|   |   |   |   |--- class: 0
+|   |--- bm25_score >  0.1056
+|   |   |--- query_length <= 6.5000
+|   |   |   |--- word_count <= 64.0000
+|   |   |   |   |--- class: 0
+|   |   |   |--- word_count >  64.0000
+|   |   |   |   |--- class: 1
+|   |   |--- query_length >  6.5000
+|   |   |   |--- query_doc_jaccard <= 0.0313
+|   |   |   |   |--- class: 1
+|   |   |   |--- query_doc_jaccard >  0.0313
+|   |   |   |   |--- class: 0
+|--- query_doc_jaccard >  0.0320
+|   |--- bm25_score <= 6.3880
+|   |   |--- query_length <= 6.5000
+|   |   |   |--- bm25_score <= 3.8389
+|   |   |   |   |--- class: 0
+|   |   |   |--- bm25_score >  3.8389
+|   |   |   |   |--- class: 1
+|   |   |--- query_length >  6.5000
+|   |   |   |--- avg_word_length <= 6.3749
+|   |   |   |   |--- class: 1
+|   |   |   |--- avg_word_length >  6.3749
+|   |   |   |   |--- class: 0
+|   |--- bm25_score >  6.3880
+|   |   |--- word_count <= 57.5000
+|   |   |   |--- char_count <= 426.0000
+|   |   |   |   |--- class: 1
+|   |   |   |--- char_count >  426.0000
+|   |   |   |   |--- class: 1
+|   |   |--- word_count >  57.5000
+|   |   |   |--- bm25_score <= 13.3909
+|   |   |   |   |--- class: 1
+|   |   |   |--- bm25_score >  13.3909
+|   |   |   |   |--- class: 1

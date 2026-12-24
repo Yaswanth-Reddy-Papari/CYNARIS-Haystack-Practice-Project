@@ -1,0 +1,37 @@
+query_id,query,split,n_pairs,n_relevant,n_irrelevant
+Q_001,memory efficient python generator expressions and iterators,train,10,4,6
+Q_002,python type hints static analysis and dataclasses,train,10,4,6
+Q_003,resource cleanup context manager exceptions and logging,train,10,4,6
+Q_004,ai hallucinations grounding and safety guardrails,train,10,4,6
+Q_005,explainable ai bias fairness and human review,train,10,4,6
+Q_006,local edge ai inference on laptop gpu,train,10,4,6
+Q_007,handling class imbalance smote and data leakage,train,10,4,6
+Q_008,random forest gradient boosting and decision trees,train,10,4,6
+Q_009,scikit-learn pipeline serialization and hyperparameter tuning,test,10,4,6
+Q_010,transformer self-attention backpropagation and activation functions,train,10,4,6
+Q_011,bi-encoder dense embeddings versus cross-encoder reranking,train,10,4,6
+Q_012,gpu vram mixed precision and model quantization,train,10,4,6
+Q_013,tokenization subword bpe stemming and lemmatization,test,10,4,6
+Q_014,tf-idf sparse vectors jaccard and cosine similarity,test,10,4,6
+Q_015,contextual embeddings sentence splitting and lexical limits,train,10,4,6
+Q_016,haystack inmemorydocumentstore and bm25 retriever pipeline,train,10,4,6
+Q_017,document chunking metadata filtering and duplicate policies,test,10,4,6
+Q_018,haystack hybrid retrieval custom components and reranking,train,10,4,6
+Q_019,okapi bm25 formula inverted index and passage retrieval,train,10,4,6
+Q_020,precision@k recall@k mrr and ndcg ranking evaluation,train,10,4,6
+Q_021,reciprocal rank fusion score normalization and hard negatives,train,10,4,6
+Q_022,rag pipeline chunk size overlap and source citations,test,10,4,6
+Q_023,evaluating rag faithfulness unanswerable queries and failures,train,10,4,6
+Q_024,hybrid rag query rewriting and local offline rag,train,10,4,6
+Q_025,fastapi pydantic validation swagger docs and uvicorn,train,10,4,6
+Q_026,fastapi dependency injection file uploads and cors,train,10,4,6
+Q_027,testing fastapi routes with testclient and middleware,test,10,4,6
+Q_028,streamlit caching cache_resource sidebar and layout,train,10,4,6
+Q_029,streamlit dataframe charts session_state and forms,train,10,4,6
+Q_030,streamlit headless startup verification and modular app,train,10,4,6
+Q_031,missing values median imputation and deduplication audit,test,10,4,6
+Q_032,feature engineering unique word ratio and outlier detection,test,10,4,6
+Q_033,standardscaler minmaxscaler encoding and train-only pipeline,train,10,4,6
+Q_034,confusion matrix precision recall f1 and imbalanced accuracy,train,10,4,6
+Q_035,stratified k-fold cross-validation group split and calibration,train,10,4,6
+Q_036,error analysis permutation importance and learning curves,test,10,4,6
